@@ -1,4 +1,4 @@
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { Ship, Home, Eye, ExternalLink, Github } from "lucide-react"
 
 /**
@@ -79,7 +79,7 @@ function Projects() {
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
 
         {/* ── Section label ──────────────────────────────── */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -87,10 +87,10 @@ function Projects() {
           className="section-label"
         >
           // 03. Projects
-        </motion.div>
+        </m.div>
 
         {/* ── Section title ───────────────────────────────── */}
-        <motion.h2
+        <m.h2
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.05 }}
@@ -103,12 +103,12 @@ function Projects() {
           }}
         >
           Things I've Built
-        </motion.h2>
+        </m.h2>
 
         {/* ── Project cards grid ──────────────────────────── */}
         <div className="projects-grid">
           {PROJECTS.map((p, i) => (
-            <motion.div
+            <m.div
               key={p.number}
               initial={{ opacity: 0, y: 36 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -268,7 +268,7 @@ function Projects() {
                 )}
               </div>
 
-            </motion.div>
+            </m.div>
           ))}
         </div>
 

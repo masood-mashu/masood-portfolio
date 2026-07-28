@@ -1,4 +1,4 @@
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import {
   GraduationCap,
   School,
@@ -48,7 +48,7 @@ function About() {
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
 
         {/* ── Section label ──────────────────────────────── */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -56,10 +56,10 @@ function About() {
           className="section-label"
         >
           // 01. About
-        </motion.div>
+        </m.div>
 
         {/* ── Section title ───────────────────────────────── */}
-        <motion.h2
+        <m.h2
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.05 }}
@@ -72,7 +72,7 @@ function About() {
           }}
         >
           Who I Am
-        </motion.h2>
+        </m.h2>
 
         {/* ── Two column grid ─────────────────────────────── */}
         <div
@@ -83,7 +83,7 @@ function About() {
         >
 
           {/* Left — bio text */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
@@ -134,10 +134,10 @@ function About() {
               and preparing for off-campus placements. I believe in learning by building —
               every project teaches something new.
             </p>
-          </motion.div>
+          </m.div>
 
           {/* Right — quick facts card */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
@@ -179,14 +179,14 @@ function About() {
                 </div>
               </div>
             ))}
-          </motion.div>
+          </m.div>
 
         </div>
 
         {/* ── Stats row ───────────────────────────────────── */}
         <div className="stats-grid">
           {STATS.map((s, i) => (
-            <motion.div
+            <m.div
               key={s.label}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -212,7 +212,7 @@ function About() {
               >
                 {s.label}
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { Star, BarChart2, Bot, TrendingUp, Palette, ExternalLink, Github } from "lucide-react"
 
 /**
@@ -50,7 +50,7 @@ function FeaturedProject() {
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
 
         {/* ── Section label ──────────────────────────────── */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -58,10 +58,10 @@ function FeaturedProject() {
           className="section-label"
         >
           // 02. Featured
-        </motion.div>
+        </m.div>
 
         {/* ── Main card ───────────────────────────────────── */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
@@ -201,7 +201,7 @@ function FeaturedProject() {
               {/* Right — feature grid */}
               <div className="feature-tiles-grid">
                 {FEATURES.map((f, i) => (
-                  <motion.div
+                  <m.div
                     key={f.label}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -240,13 +240,13 @@ function FeaturedProject() {
                     >
                       {f.desc}
                     </div>
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
 
             </div>
           </div>
-        </motion.div>
+        </m.div>
 
       </div>
 

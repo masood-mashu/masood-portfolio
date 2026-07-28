@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion"
+import { m, useReducedMotion } from "framer-motion"
 import { TypeAnimation } from "react-type-animation"
 
 /**
@@ -111,7 +111,7 @@ function Hero() {
       />
 
       {/* ── Content ──────────────────────────────────────── */}
-      <motion.div
+      <m.div
         variants={shouldReduceMotion ? undefined : containerVariants}
         initial={shouldReduceMotion ? false : "hidden"}
         animate="show"
@@ -119,17 +119,17 @@ function Hero() {
       >
 
         {/* Tag — "// Data Science & Analytics" */}
-        <motion.div variants={shouldReduceMotion ? undefined : itemVariants}>
+        <m.div variants={shouldReduceMotion ? undefined : itemVariants}>
           <span
             className="font-mono text-xs tracking-widest uppercase"
             style={{ color: "var(--accent)" }}
           >
             {HERO_TAG}
           </span>
-        </motion.div>
+        </m.div>
 
         {/* Name */}
-        <motion.h1
+        <m.h1
           variants={shouldReduceMotion ? undefined : itemVariants}
           className="font-display font-extrabold leading-none"
           style={{
@@ -141,10 +141,10 @@ function Hero() {
         >
           {HERO_NAME.first}<br />
           <span className="hero-gradient">{HERO_NAME.last}</span>
-        </motion.h1>
+        </m.h1>
 
         {/* Subtitle */}
-        <motion.p
+        <m.p
           variants={shouldReduceMotion ? undefined : itemVariants}
           className="font-mono"
           style={{
@@ -156,10 +156,10 @@ function Hero() {
           }}
         >
           {HERO_SUBTITLE}
-        </motion.p>
+        </m.p>
 
         {/* Typing animation */}
-        <motion.div
+        <m.div
           variants={shouldReduceMotion ? undefined : itemVariants}
           style={{
             fontSize:     "clamp(18px, 2.8vw, 26px)",
@@ -183,10 +183,10 @@ function Hero() {
               />
             )}
           </span>
-        </motion.div>
+        </m.div>
 
         {/* CTA buttons */}
-        <motion.div
+        <m.div
           variants={shouldReduceMotion ? undefined : itemVariants}
           style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}
         >
@@ -202,9 +202,9 @@ function Hero() {
               {label}
             </a>
           ))}
-        </motion.div>
+        </m.div>
 
-      </motion.div>
+      </m.div>
 
     </section>
   )

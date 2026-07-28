@@ -1,4 +1,4 @@
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { Linkedin, Github, Mail, ExternalLink } from "lucide-react"
 
 /**
@@ -50,7 +50,7 @@ function Contact() {
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
 
         {/* ── Section label ──────────────────────────────── */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -58,13 +58,13 @@ function Contact() {
           className="section-label"
         >
           // 05. Contact
-        </motion.div>
+        </m.div>
 
         {/* ── Two column layout ───────────────────────────── */}
         <div className="contact-grid">
 
           {/* Left — text + resume CTA */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
@@ -144,10 +144,10 @@ function Contact() {
               <ExternalLink size={13} />
               Download Resume
             </a>
-          </motion.div>
+          </m.div>
 
           {/* Right — contact links */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
@@ -155,7 +155,7 @@ function Contact() {
             style={{ display: "flex", flexDirection: "column", gap: "2px" }}
           >
             {CONTACTS.map((c, i) => (
-              <motion.a
+              <m.a
                 key={c.label}
                 href={c.href}
                 target={c.href.startsWith("mailto:") ? undefined : "_blank"}
@@ -221,9 +221,9 @@ function Contact() {
                 >
                   →
                 </span>
-              </motion.a>
+              </m.a>
             ))}
-          </motion.div>
+          </m.div>
 
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { motion, useScroll, useSpring } from "framer-motion"
+import { m, useScroll, useSpring } from "framer-motion"
 
 /**
  * ScrollProgress — Portfolio 2.0
@@ -22,7 +22,7 @@ function ScrollProgress() {
   })
 
   return (
-    <motion.div
+    <m.div
       style={{
         scaleX,
         position:     "fixed",

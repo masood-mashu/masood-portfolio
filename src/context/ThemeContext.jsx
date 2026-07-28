@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect } from "react"
+import { createContext, useContext, useState, useEffect, useMemo } from "react"
 
 const ThemeContext = createContext()
 const THEME_STORAGE_KEY = "portfolio-theme"
@@ -17,11 +17,14 @@ export function ThemeProvider({ children }) {
     localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light")
   }, [isDark])
 
+  const value = useMemo(() => ({ isDark, setIsDark }), [isDark])
+
   return (
-    <ThemeContext.Provider value={{ isDark, setIsDark }}>
+    <ThemeContext.Provider value={value}>
       {children}
     </ThemeContext.Provider>
   )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useTheme = () => useContext(ThemeContext)

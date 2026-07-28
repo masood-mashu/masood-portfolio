@@ -1,4 +1,4 @@
-import { motion, useInView } from "framer-motion"
+import { m, useInView } from "framer-motion"
 import { useRef } from "react"
 import { Bot, Database, Globe, Wrench } from "lucide-react"
 
@@ -110,10 +110,11 @@ function SkillBar({ name, level, label, delay }) {
 
       {/* Bar */}
       <div className="skill-bar-track">
-        <motion.div
+        <m.div
           className="skill-bar-fill"
-          initial={{ width: 0 }}
-          animate={{ width: inView ? `${level}%` : 0 }}
+          style={{ width: `${level}%`, transformOrigin: "left" }}
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: inView ? 1 : 0 }}
           transition={{
             duration: 1.3,
             delay,
@@ -139,7 +140,7 @@ function Skills() {
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
 
         {/* ── Section label ──────────────────────────────── */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -147,10 +148,10 @@ function Skills() {
           className="section-label"
         >
           // 04. Skills
-        </motion.div>
+        </m.div>
 
         {/* ── Section title ───────────────────────────────── */}
-        <motion.h2
+        <m.h2
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.05 }}
@@ -163,10 +164,10 @@ function Skills() {
           }}
         >
           My Toolkit
-        </motion.h2>
+        </m.h2>
 
         {/* ── Legend ──────────────────────────────────────── */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.15 }}
@@ -205,12 +206,12 @@ function Skills() {
               {lbl}
             </span>
           ))}
-        </motion.div>
+        </m.div>
 
         {/* ── Skill group grid ────────────────────────────── */}
         <div className="skills-grid">
           {SKILL_GROUPS.map((group, gi) => (
-            <motion.div
+            <m.div
               key={group.category}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -256,7 +257,7 @@ function Skills() {
                   delay={gi * 0.1 + si * 0.07}
                 />
               ))}
-            </motion.div>
+            </m.div>
           ))}
         </div>
 

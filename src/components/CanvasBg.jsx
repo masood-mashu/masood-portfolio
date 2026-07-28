@@ -34,6 +34,11 @@ function CanvasBg() {
   const mounted    = useRef(true)
   const mousePos   = useRef({ x: -9999, y: -9999 })
   const { isDark } = useTheme()
+  const isDarkRef  = useRef(isDark)
+  useEffect(() => {
+    isDarkRef.current = isDark
+  }, [isDark])
+
   const shouldReduceMotion = useReducedMotion()
 
   // ── Build a single particle ──────────────────────────────
@@ -67,48 +72,56 @@ function CanvasBg() {
     const ctx = canvas.getContext("2d")
     const w   = canvas.width
     const h   = canvas.height
-    const color = isDark ? "0, 245, 196" : "0, 160, 128"
+    const color = isDarkRef.current ? "0, 245, 196" : "0, 160, 128"
 
     ctx.clearRect(0, 0, w, h)
 
     const mx = mousePos.current.x
     const my = mousePos.current.y
+    const ps = particles.current
 
     // update + draw particles
-    for (const p of particles.current) {
+    for (let i = 0; i < ps.length; i++) {
+      const p = ps[i]
+      let { x, y, dx, dy } = p
+
       // mouse repel
-      const ex  = p.x - mx
-      const ey  = p.y - my
+      const ex  = x - mx
+      const ey  = y - my
       const ed  = Math.sqrt(ex * ex + ey * ey)
       if (ed < REPEL_DISTANCE && ed > 0) {
         const force = (REPEL_DISTANCE - ed) / REPEL_DISTANCE
-        p.dx += (ex / ed) * force * REPEL_STRENGTH * 0.02
-        p.dy += (ey / ed) * force * REPEL_STRENGTH * 0.02
+        dx += (ex / ed) * force * REPEL_STRENGTH * 0.02
+        dy += (ey / ed) * force * REPEL_STRENGTH * 0.02
       }
 
       // clamp speed
-      const speed = Math.sqrt(p.dx * p.dx + p.dy * p.dy)
+      const speed = Math.sqrt(dx * dx + dy * dy)
       if (speed > SPEED * 2) {
-        p.dx = (p.dx / speed) * SPEED * 2
-        p.dy = (p.dy / speed) * SPEED * 2
+        dx = (dx / speed) * SPEED * 2
+        dy = (dy / speed) * SPEED * 2
       }
 
-      p.x += p.dx
-      p.y += p.dy
+      x += dx
+      y += dy
 
       // bounce
-      if (p.x < 0 || p.x > w) p.dx *= -1
-      if (p.y < 0 || p.y > h) p.dy *= -1
+      if (x < 0 || x > w) dx *= -1
+      if (y < 0 || y > h) dy *= -1
+
+      p.x  = x
+      p.y  = y
+      p.dx = dx
+      p.dy = dy
 
       // draw dot
       ctx.beginPath()
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
+      ctx.arc(x, y, p.r, 0, Math.PI * 2)
       ctx.fillStyle = `rgba(${color}, ${p.alpha})`
       ctx.fill()
     }
 
     // draw connecting lines
-    const ps = particles.current
     for (let i = 0; i < ps.length; i++) {
       for (let j = i + 1; j < ps.length; j++) {
         const dx   = ps[i].x - ps[j].x
@@ -125,10 +138,7 @@ function CanvasBg() {
         }
       }
     }
-
-    if (!isRunning.current) return
-    rafId.current = requestAnimationFrame(draw)
-  }, [isDark])
+  }, [])
 
   // ── Mount / theme change ─────────────────────────────────
   useEffect(() => {
@@ -144,6 +154,12 @@ function CanvasBg() {
       return () => {
         mounted.current = false
       }
+    }
+
+    const tick = () => {
+      if (!mounted.current || !isRunning.current) return
+      draw()
+      rafId.current = requestAnimationFrame(tick)
     }
 
     const onResize = () => {
@@ -166,7 +182,7 @@ function CanvasBg() {
 
       if (!isRunning.current) {
         isRunning.current = true
-        rafId.current = requestAnimationFrame(draw)
+        rafId.current = requestAnimationFrame(tick)
       }
     }
 
@@ -176,7 +192,7 @@ function CanvasBg() {
     document.addEventListener("visibilitychange", onVisibilityChange)
 
     isRunning.current = true
-    rafId.current = requestAnimationFrame(draw)
+    rafId.current = requestAnimationFrame(tick)
 
     return () => {
       mounted.current = false

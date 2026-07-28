@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useTheme } from "../context/ThemeContext"
-import { motion, AnimatePresence } from "framer-motion"
+import { AnimatePresence, m } from "framer-motion"
 
 /**
  * Navbar — Portfolio 2.0
@@ -37,18 +37,21 @@ function Navbar() {
 
   // ── Active section via IntersectionObserver ───────────────
   useEffect(() => {
-    const ids = NAV_LINKS.map(l => l.href.slice(1))
-    const observers = ids.map(id => {
+    const observer = new IntersectionObserver(
+      entries => {
+        const activeEntry = entries.find(entry => entry.isIntersecting)
+        if (activeEntry) setActive(activeEntry.target.id)
+      },
+      { threshold: 0.35 }
+    )
+
+    NAV_LINKS.forEach(link => {
+      const id = link.href.slice(1)
       const el = document.getElementById(id)
-      if (!el) return null
-      const obs = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) setActive(id) },
-        { threshold: 0.35 }
-      )
-      obs.observe(el)
-      return obs
+      if (el) observer.observe(el)
     })
-    return () => observers.forEach(o => o?.disconnect())
+
+    return () => observer.disconnect()
   }, [])
 
   // ── Close menu on resize to desktop ──────────────────────
@@ -60,7 +63,7 @@ function Navbar() {
 
   return (
     <nav
-      className="fixed top-0 w-full z-50 transition-all duration-300"
+      className="fixed top-0 w-full z-50 transition-colors duration-300"
       style={{
         background:    scrolled ? "var(--nav-bg)"                : "transparent",
         backdropFilter: scrolled ? "blur(20px)"                   : "none",
@@ -71,7 +74,7 @@ function Navbar() {
       <div className="max-w-6xl mx-auto flex justify-between items-center px-6 py-5">
 
         {/* ── Logo ─────────────────────────────────────────── */}
-        <motion.a
+        <m.a
           href="#hero"
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -80,10 +83,10 @@ function Navbar() {
           style={{ color: "var(--accent)" }}
         >
           M<span style={{ color: "var(--text)" }}>.</span>Masood
-        </motion.a>
+        </m.a>
 
         {/* ── Desktop links ────────────────────────────────── */}
-        <motion.ul
+        <m.ul
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
@@ -101,7 +104,7 @@ function Navbar() {
                   {label}
                   {/* active dot indicator */}
                   {isActive && (
-                    <motion.span
+                    <m.span
                       layoutId="nav-dot"
                       style={{
                         position:   "absolute",
@@ -123,28 +126,30 @@ function Navbar() {
           {/* ── Theme toggle ─────────────────────────────── */}
           <li>
             <button
+              type="button"
               onClick={() => setIsDark(!isDark)}
               aria-label="Toggle theme"
-              className="relative w-12 h-6 rounded-full flex items-center px-1 transition-all duration-300"
+              className="relative w-12 h-6 rounded-full flex items-center px-1 transition-colors duration-300"
               style={{
                 background: isDark ? "var(--accent)" : "var(--border)",
               }}
             >
-              <motion.div
+              <m.div
                 animate={{ x: isDark ? 0 : 22 }}
                 transition={{ type: "spring", stiffness: 500, damping: 30 }}
                 className="w-4 h-4 rounded-full flex items-center justify-center text-xs select-none"
                 style={{ background: "var(--bg)" }}
               >
                 {isDark ? "🌙" : "☀️"}
-              </motion.div>
+              </m.div>
             </button>
           </li>
-        </motion.ul>
+        </m.ul>
 
         {/* ── Mobile: theme + hamburger ────────────────────── */}
         <div className="flex md:hidden items-center gap-4">
           <button
+            type="button"
             onClick={() => setIsDark(!isDark)}
             aria-label="Toggle theme"
             className="text-base select-none"
@@ -154,12 +159,13 @@ function Navbar() {
 
           {/* Hamburger */}
           <button
+            type="button"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
             className="flex flex-col gap-1.5 p-1"
           >
             {[0, 1, 2].map(i => (
-              <motion.span
+              <m.span
                 key={i}
                 animate={
                   menuOpen
@@ -182,21 +188,22 @@ function Navbar() {
       {/* ── Mobile menu ──────────────────────────────────────── */}
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="md:hidden overflow-hidden"
+          <m.div
+            initial={{ opacity: 0, scaleY: 0 }}
+            animate={{ opacity: 1, scaleY: 1 }}
+            exit={{ opacity: 0, scaleY: 0 }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
+            className="md:hidden overflow-hidden origin-top"
             style={{
               background:  "var(--nav-bg)",
               borderBottom: "1px solid var(--border)",
               backdropFilter: "blur(20px)",
+              transformOrigin: "top",
             }}
           >
             <ul className="flex flex-col px-6 py-4 gap-1 list-none">
               {NAV_LINKS.map(({ label, href }, i) => (
-                <motion.li
+                <m.li
                   key={label}
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -215,10 +222,10 @@ function Navbar() {
                   >
                     {label}
                   </a>
-                </motion.li>
+                </m.li>
               ))}
             </ul>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </nav>

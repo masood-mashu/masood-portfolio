@@ -1,5 +1,5 @@
 import { ThemeProvider } from "./context/ThemeContext"
-import { MotionConfig } from "framer-motion"
+import { LazyMotion, MotionConfig, domMax } from "framer-motion"
 
 // ── Fixed / background layer ──────────────────────────────
 import ScrollProgress  from "./components/ScrollProgress"
@@ -69,9 +69,11 @@ function AppContent() {
 function App() {
   return (
     <ThemeProvider>
-      <MotionConfig reducedMotion="user">
-        <AppContent />
-      </MotionConfig>
+      <LazyMotion features={domMax}>
+        <MotionConfig reducedMotion="user">
+          <AppContent />
+        </MotionConfig>
+      </LazyMotion>
     </ThemeProvider>
   )
 }

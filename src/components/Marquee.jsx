@@ -1,4 +1,4 @@
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 
 /**
  * Marquee — Portfolio 2.0
@@ -38,7 +38,7 @@ const TRACK = [...ITEMS, ...ITEMS]
 
 function Marquee() {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
@@ -85,7 +85,7 @@ function Marquee() {
           </span>
         ))}
       </div>
-    </motion.div>
+    </m.div>
   )
 }
 
