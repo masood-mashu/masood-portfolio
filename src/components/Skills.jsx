@@ -2,10 +2,10 @@ import { m } from "framer-motion"
 import { BarChart3, Braces, Database, Sparkles } from "lucide-react"
 
 const GROUPS = [
-  { title: "Data & machine learning", icon: <BarChart3 size={18} />, items: ["Python", "Pandas", "NumPy", "Scikit-learn", "EDA", "Plotly", "Streamlit"] },
-  { title: "AI product work", icon: <Sparkles size={18} />, items: ["RAG", "Vector search", "Agent workflows", "Grounded answers", "LLM integrations"] },
-  { title: "Web & APIs", icon: <Braces size={18} />, items: ["React", "JavaScript", "FastAPI", "REST APIs", "HTML & CSS"] },
-  { title: "Platforms & tools", icon: <Database size={18} />, items: ["Supabase", "Qdrant", "Zoho Catalyst", "Git & GitHub", "SQL"] },
+  { title: "Languages & data", icon: <BarChart3 size={18} />, items: ["Python", "JavaScript", "SQL", "Pandas", "Scikit-learn"] },
+  { title: "AI systems", icon: <Sparkles size={18} />, items: ["Gemini", "RAG", "Qdrant", "Multi-agent workflows", "LLM integration"] },
+  { title: "Web & APIs", icon: <Braces size={18} />, items: ["React", "FastAPI", "REST APIs", "Pydantic", "Responsive UI"] },
+  { title: "Delivery & quality", icon: <Database size={18} />, items: ["PostgreSQL", "Supabase", "Docker", "Pytest", "Git & GitHub"] },
 ]
 
 function Skills() {

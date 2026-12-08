@@ -3,7 +3,6 @@ import { LazyMotion, MotionConfig, domMax } from "framer-motion"
 
 // ── Fixed / background layer ──────────────────────────────
 import ScrollProgress  from "./components/ScrollProgress"
-import CanvasBg        from "./components/CanvasBg"
 
 // ── Layout ────────────────────────────────────────────────
 import Navbar          from "./components/Navbar"
@@ -22,15 +21,11 @@ import Contact         from "./components/Contact"
  * App — Portfolio 2.0
  *
  * Layer order (z-index):
- *  0  — CanvasBg (canvas particles, position fixed)
- *  1  — Noise overlay (::before on .portfolio-root, in index.css)
- *  2  — Orb glows (position fixed, pointer-events none)
- *  2  — All section content (position relative, z-index 2)
+ *  1  — All section content (position relative, z-index 2)
  *  50 — Navbar (position fixed)
  *  9999 — ScrollProgress bar
  *
- * Removed vs React portfolio:
- *  ❌ ParticlesBg   → replaced by CanvasBg
+ * Decorative particle and glow layers are omitted so the project work stays in focus.
  */
 
 function AppContent() {
@@ -39,12 +34,6 @@ function AppContent() {
 
       {/* ── Fixed UI layer ─────────────────────────────── */}
       <ScrollProgress />
-      <CanvasBg />
-
-      {/* ── Glow orbs (from HTML portfolio) ───────────── */}
-      <div className="orb orb-1" aria-hidden="true" />
-      <div className="orb orb-2" aria-hidden="true" />
-
       {/* ── Navigation ────────────────────────────────── */}
       <Navbar />
 

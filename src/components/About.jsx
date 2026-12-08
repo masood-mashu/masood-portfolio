@@ -3,7 +3,6 @@ import {
   GraduationCap,
   School,
   MapPin,
-  Briefcase,
   Target,
   Languages,
 } from "lucide-react"
@@ -26,8 +25,7 @@ const QUICK_FACTS = [
   { icon: <GraduationCap size={18} />, label: "Degree",     value: "B.E. CSE (Data Science)"             },
   { icon: <School        size={18} />, label: "College",    value: "BIT Bangalore"                       },
   { icon: <MapPin        size={18} />, label: "Location",   value: "Bangalore, India"                    },
-  { icon: <Briefcase     size={18} />, label: "Internship", value: "Innovant I.T. Solutions — 5 months" },
-  { icon: <Target        size={18} />, label: "Goal",       value: "Data Analyst → Data Scientist"       },
+  { icon: <Target        size={18} />, label: "Seeking",    value: "Software engineering, AI, and data internships" },
   { icon: <Languages     size={18} />, label: "Languages",  value: "English, Kannada, Hindi, Urdu"       },
 ]
 
@@ -116,9 +114,9 @@ function About() {
                 lineHeight: "1.9",
               }}
             >
-              I'm especially interested in <span style={{ color: "var(--accent)" }}>useful AI</span>,
-              retrieval grounded in source material, and clear interfaces. I'm currently open to
-              Data Analyst internships and opportunities to keep building with data.
+              I'm especially interested in <span style={{ color: "var(--accent)" }}>reliable AI systems</span>,
+              retrieval grounded in source material, and clear interfaces. I'm currently looking for
+              software engineering, applied AI, and data internships.
             </p>
           </m.div>
 
@@ -167,6 +165,14 @@ function About() {
             ))}
           </m.div>
 
+        </div>
+
+        <div className="experience-brief">
+          <div>
+            <span className="experience-label">Internship · Jan–May 2024</span>
+            <h3 className="font-display">Innovant I.T. Solutions</h3>
+          </div>
+          <p>Reviewed system and URL data for potential security vulnerabilities, documenting findings and preparing structured reports for technical review.</p>
         </div>
 
         <div className="about-focus" aria-label="Areas of focus">

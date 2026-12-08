@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { useTheme } from "../context/ThemeContext"
 import { AnimatePresence, m } from "framer-motion"
+import { Moon, Sun } from "lucide-react"
 
 /**
  * Navbar — Portfolio 2.0
@@ -150,7 +151,7 @@ function Navbar() {
                 className="w-4 h-4 rounded-full flex items-center justify-center text-xs select-none"
                 style={{ background: "var(--bg)" }}
               >
-                {isDark ? "🌙" : "☀️"}
+                {isDark ? <Moon size={12} aria-hidden="true" /> : <Sun size={12} aria-hidden="true" />}
               </m.div>
             </button>
           </li>
@@ -165,7 +166,7 @@ function Navbar() {
             aria-pressed={!isDark}
             className="text-base select-none"
           >
-            {isDark ? "🌙" : "☀️"}
+            {isDark ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
           </button>
 
           {/* Hamburger */}
