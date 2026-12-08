@@ -3,18 +3,28 @@ import { createContext, useContext, useState, useEffect, useMemo } from "react"
 const ThemeContext = createContext()
 const THEME_STORAGE_KEY = "portfolio-theme"
 
-export function ThemeProvider({ children }) {
-  const [isDark, setIsDark] = useState(() => {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY)
+function getSavedTheme() {
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY)
     if (saved === "dark") return true
     if (saved === "light") return false
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-  })
+  } catch {
+    // Keep the theme usable when browser storage is disabled.
+  }
+  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? true
+}
+
+export function ThemeProvider({ children }) {
+  const [isDark, setIsDark] = useState(getSavedTheme)
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark)
     document.documentElement.classList.toggle("light", !isDark)
-    localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light")
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light")
+    } catch {
+      // The theme still applies for this visit without persistent storage.
+    }
   }, [isDark])
 
   const value = useMemo(() => ({ isDark, setIsDark }), [isDark])

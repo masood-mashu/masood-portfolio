@@ -22,13 +22,6 @@ import {
  * - Staggered scroll-triggered animations on every block
  */
 
-const STATS = [
-  { value: "2+",  label: "Live Projects"      },
-  { value: "8+",  label: "Tools & Libraries"  },
-  { value: "3rd", label: "Year CSE-DS"        },
-  { value: "∞",   label: "Curiosity"          },
-]
-
 const QUICK_FACTS = [
   { icon: <GraduationCap size={18} />, label: "Degree",     value: "B.E. CSE (Data Science)"             },
   { icon: <School        size={18} />, label: "College",    value: "BIT Bangalore"                       },
@@ -98,9 +91,9 @@ function About() {
                 marginBottom: "20px",
               }}
             >
-              I'm a <span style={{ color: "var(--accent)" }}>Data Science student</span> at
-              BIT Bangalore, on a mission to turn raw data into actionable insights.
-              I love building end-to-end data projects — from messy CSVs to deployed dashboards.
+              I'm Mohammed, a <span style={{ color: "var(--accent)" }}>CSE (Data Science) student</span> at
+              BIT Bangalore. I like building complete data products — from cleaning and analysis
+              to an app someone can actually use.
             </p>
             <p
               className="font-sans"
@@ -111,13 +104,9 @@ function About() {
                 marginBottom: "20px",
               }}
             >
-              Currently grinding towards{" "}
-              <span style={{ color: "var(--accent)" }}>Data Analyst</span> roles,
-              with a longer-term goal of becoming a{" "}
-              <span style={{ color: "var(--accent2)" }}>Data Scientist</span>.
-              I recently completed an internship at{" "}
-              <span style={{ color: "var(--accent)" }}>Innovant I.T. Solutions</span>{" "}
-              where I worked on system data analysis and reporting.
+              Recent work includes <span style={{ color: "var(--accent)" }}>OMIMIND</span>, a private meeting-memory app,
+              and <span style={{ color: "var(--accent)" }}>Project Rainfall</span>, an investigation assistant prototype
+              built for the KSP Datathon. Both make it easier to find useful context and inspect how an answer was formed.
             </p>
             <p
               className="font-sans"
@@ -127,12 +116,9 @@ function About() {
                 lineHeight: "1.9",
               }}
             >
-              Outside of data, I'm exploring{" "}
-              <span style={{ color: "var(--accent)" }}>web development</span>,
-              researching{" "}
-              <span style={{ color: "var(--accent)" }}>Explainable AI for medical imaging</span>,
-              and preparing for off-campus placements. I believe in learning by building —
-              every project teaches something new.
+              I'm especially interested in <span style={{ color: "var(--accent)" }}>useful AI</span>,
+              retrieval grounded in source material, and clear interfaces. I'm currently open to
+              Data Analyst internships and opportunities to keep building with data.
             </p>
           </m.div>
 
@@ -183,37 +169,8 @@ function About() {
 
         </div>
 
-        {/* ── Stats row ───────────────────────────────────── */}
-        <div className="stats-grid">
-          {STATS.map((s, i) => (
-            <m.div
-              key={s.label}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              viewport={{ once: true }}
-              className="stat-card"
-            >
-              <div
-                className="font-display font-extrabold hero-gradient"
-                style={{ fontSize: "clamp(36px, 4vw, 52px)", lineHeight: 1 }}
-              >
-                {s.value}
-              </div>
-              <div
-                className="font-mono"
-                style={{
-                  fontSize:      "10px",
-                  letterSpacing: "2px",
-                  textTransform: "uppercase",
-                  color:         "var(--text-muted)",
-                  marginTop:     "10px",
-                }}
-              >
-                {s.label}
-              </div>
-            </m.div>
-          ))}
+        <div className="about-focus" aria-label="Areas of focus">
+          <span>Meeting memory</span><span>Data products</span><span>Evidence-led AI</span>
         </div>
 
       </div>

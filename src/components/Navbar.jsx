@@ -61,8 +61,17 @@ function Navbar() {
     return () => window.removeEventListener("resize", onResize)
   }, [])
 
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setMenuOpen(false)
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [])
+
   return (
     <nav
+      aria-label="Main navigation"
       className="fixed top-0 w-full z-50 transition-colors duration-300"
       style={{
         background:    scrolled ? "var(--nav-bg)"                : "transparent",
@@ -128,7 +137,8 @@ function Navbar() {
             <button
               type="button"
               onClick={() => setIsDark(!isDark)}
-              aria-label="Toggle theme"
+              aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+              aria-pressed={!isDark}
               className="relative w-12 h-6 rounded-full flex items-center px-1 transition-colors duration-300"
               style={{
                 background: isDark ? "var(--accent)" : "var(--border)",
@@ -151,7 +161,8 @@ function Navbar() {
           <button
             type="button"
             onClick={() => setIsDark(!isDark)}
-            aria-label="Toggle theme"
+            aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+            aria-pressed={!isDark}
             className="text-base select-none"
           >
             {isDark ? "🌙" : "☀️"}
@@ -161,7 +172,9 @@ function Navbar() {
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
             className="flex flex-col gap-1.5 p-1"
           >
             {[0, 1, 2].map(i => (
@@ -189,6 +202,7 @@ function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <m.div
+            id="mobile-navigation"
             initial={{ opacity: 0, scaleY: 0 }}
             animate={{ opacity: 1, scaleY: 1 }}
             exit={{ opacity: 0, scaleY: 0 }}
