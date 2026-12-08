@@ -30,35 +30,35 @@ const itemVariants = {
   show:   { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
 }
 
-const HERO_TAG = "// Data Science & Analytics"
+const HERO_TAG = "Builder · Data + AI"
 const HERO_NAME = {
   first: "Mohammed",
   last: "Masood",
 }
-const HERO_SUBTITLE = "BIT Bangalore · CSE-DS · 3rd Year"
+const HERO_SUBTITLE = "B.E. Computer Science & Data Science · BIT Bangalore"
 const HERO_TYPING_SEQUENCE = [
-  "ML models.",
+  "useful AI products.",
   2000,
-  "data dashboards.",
+  "tools for messy data.",
   2000,
-  "insights from data.",
+  "searchable meeting memory.",
   2000,
-  "clean visualizations.",
+  "evidence-led interfaces.",
   2000,
-  "end-to-end pipelines.",
+  "working prototypes.",
   2000,
 ]
-const HERO_ACCESSIBLE_TYPING_TEXT = "I build ML models, data dashboards, insights from data, clean visualizations, and end-to-end pipelines."
+const HERO_ACCESSIBLE_TYPING_TEXT = "I build useful AI products, tools for messy data, searchable meeting memory, evidence-led interfaces, and working prototypes."
 const HERO_CTA_LINKS = [
   {
     href: "#projects",
     className: "btn-primary",
-    label: "View Projects",
+    label: "Explore my work",
   },
   {
     href: "#contact",
     className: "btn-outline font-display",
-    label: "Get In Touch",
+    label: "Contact me",
     style: { borderRadius: "3px" },
   },
   {
@@ -173,7 +173,7 @@ function Hero() {
           <span aria-hidden="true">
             I build&nbsp;
             {shouldReduceMotion ? (
-              <span style={{ color: "var(--accent)" }}>ML models.</span>
+              <span style={{ color: "var(--accent)" }}>useful AI products.</span>
             ) : (
               <TypeAnimation
                 sequence={HERO_TYPING_SEQUENCE}

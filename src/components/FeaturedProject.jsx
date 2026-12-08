@@ -1,255 +1,59 @@
 import { m } from "framer-motion"
-import { Star, BarChart2, Bot, TrendingUp, Palette, ExternalLink, Github } from "lucide-react"
+import { ArrowUpRight, AudioLines, BrainCircuit, CalendarCheck, ShieldCheck } from "lucide-react"
 
-/**
- * FeaturedProject — Portfolio 2.0
- *
- * Base        : React portfolio FeaturedProject component
- * Visual DNA  : HTML portfolio (sharp borders, section label, chamfered btn)
- *
- * New additions:
- * - "// 02. Featured" section label
- * - Top accent line on hover (project-card::before from index.css)
- * - GitHub button added alongside Live Demo
- * - Feature grid cards upgraded with sharper borders
- * - Animated entrance with stagger on feature cards
- * - Tech stack tags row at the bottom
- */
-
-const FEATURES = [
-  {
-    icon:  <BarChart2 size={22} />,
-    label: "Full EDA",
-    desc:  "Exploratory analysis with Seaborn & Plotly",
-  },
-  {
-    icon:  <Bot size={22} />,
-    label: "ML Model",
-    desc:  "Random Forest — 83%+ accuracy",
-  },
-  {
-    icon:  <TrendingUp size={22} />,
-    label: "Live Deploy",
-    desc:  "Deployed on Streamlit Cloud",
-  },
-  {
-    icon:  <Palette size={22} />,
-    label: "Dark UI",
-    desc:  "Plotly dark theme throughout",
-  },
+const capabilities = [
+  { icon: <AudioLines size={17} />, label: "Capture", detail: "Omi + browser transcripts" },
+  { icon: <BrainCircuit size={17} />, label: "Recall", detail: "Searchable meeting memory" },
+  { icon: <CalendarCheck size={17} />, label: "Follow through", detail: "Decisions and action items" },
+  { icon: <ShieldCheck size={17} />, label: "Privacy", detail: "Account-scoped workspaces" },
 ]
-
-const TECH = ["Python", "Pandas", "Scikit-learn", "Streamlit", "Plotly", "Seaborn"]
 
 function FeaturedProject() {
   return (
-    <section
-      className="featured-section"
-      style={{ position: "relative", zIndex: 2 }}
-    >
-      <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-
-        {/* ── Section label ──────────────────────────────── */}
-        <m.div
-          initial={{ opacity: 0, y: 20 }}
+    <section className="featured-section" aria-labelledby="featured-title">
+      <div className="content-width">
+        <div className="section-label">// Featured work · 01</div>
+        <m.article
+          initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="section-label"
+          transition={{ duration: 0.65 }}
+          viewport={{ once: true, amount: 0.15 }}
+          className="card project-card featured-project"
         >
-          // 02. Featured
-        </m.div>
-
-        {/* ── Main card ───────────────────────────────────── */}
-        <m.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          viewport={{ once: true }}
-          className="card project-card"
-          style={{
-            borderRadius: "4px",
-            padding:      "48px",
-            position:     "relative",
-            overflow:     "hidden",
-          }}
-        >
-
-          {/* Background orb */}
-          <div
-            aria-hidden="true"
-            style={{
-              position:      "absolute",
-              top:           "-60px",
-              right:         "-60px",
-              width:         "300px",
-              height:        "300px",
-              borderRadius:  "50%",
-              background:    "radial-gradient(circle, var(--accent), transparent 70%)",
-              filter:        "blur(80px)",
-              opacity:       0.07,
-              pointerEvents: "none",
-            }}
-          />
-
-          <div style={{ position: "relative", zIndex: 1 }}>
-
-            {/* Featured badge */}
-            <div style={{ marginBottom: "28px" }}>
-              <span
-                className="font-mono"
-                style={{
-                  display:       "inline-flex",
-                  alignItems:    "center",
-                  gap:           "8px",
-                  fontSize:      "10px",
-                  letterSpacing: "2px",
-                  textTransform: "uppercase",
-                  padding:       "5px 14px",
-                  background:    "rgba(0, 245, 196, 0.08)",
-                  color:         "var(--accent)",
-                  border:        "1px solid rgba(0, 245, 196, 0.3)",
-                }}
-              >
-                <Star size={11} />
-                Featured Project
-              </span>
+          <div className="featured-copy">
+            <div className="eyebrow"><span className="status-dot" /> HiDevs hackathon entry · live demo</div>
+            <h2 id="featured-title" className="font-display featured-title">OMI<span>MIND</span></h2>
+            <p className="featured-lede">A private memory for conversations.</p>
+            <p className="featured-description">
+              OMIMIND turns Omi and browser transcripts into searchable meeting context, grounded answers,
+              decisions, and follow-ups. Built with a React dashboard, FastAPI, Supabase Auth, Qdrant,
+              and Lyzr orchestration.
+            </p>
+            <div className="tag-list" aria-label="OMIMIND technologies">
+              {["React", "FastAPI", "Supabase", "Qdrant", "Lyzr"].map((item) => <span className="tag" key={item}>{item}</span>)}
             </div>
-
-            {/* Two column layout */}
-            <div className="featured-grid">
-
-              {/* Left — info */}
-              <div>
-                <h3
-                  className="font-display font-extrabold"
-                  style={{
-                    fontSize:     "clamp(24px, 3vw, 34px)",
-                    color:        "var(--text)",
-                    marginBottom: "16px",
-                    lineHeight:   "1.2",
-                  }}
-                >
-                  Titanic Survival<br />
-                  <span style={{ color: "var(--accent)" }}>Dashboard</span>
-                </h3>
-
-                <p
-                  style={{
-                    color:        "var(--text-muted)",
-                    fontSize:     "15px",
-                    lineHeight:   "1.85",
-                    marginBottom: "28px",
-                  }}
-                >
-                  A complete data science project — from raw CSV to deployed web app.
-                  Includes full EDA, data cleaning, feature engineering, and a
-                  Random Forest model with real-time survival predictions on an
-                  interactive Streamlit dashboard.
-                </p>
-
-                {/* Tech tags */}
-                <div
-                  style={{
-                    display:      "flex",
-                    flexWrap:     "wrap",
-                    gap:          "8px",
-                    marginBottom: "32px",
-                  }}
-                >
-                  {TECH.map(t => (
-                    <span key={t} className="tag">{t}</span>
-                  ))}
+            <div className="featured-links">
+              <a className="btn-primary" href="https://omimind.vercel.app/" target="_blank" rel="noreferrer">Explore OMIMIND <ArrowUpRight size={15} /></a>
+              <a className="text-link" href="https://github.com/masood-mashu/omimind-2.0" target="_blank" rel="noreferrer">Source code <ArrowUpRight size={14} /></a>
+            </div>
+            <a className="hackathon-link" href="https://app.hidevs.xyz/hackathons/stop-prompting-solo-agents-hackathon-2026" target="_blank" rel="noreferrer">HiDevs · Stop Prompting, Solo Agents <ArrowUpRight size={13} /></a>
+          </div>
+          <div className="featured-visual" aria-label="OMIMIND project capabilities">
+            <div className="signal-orbit orbit-a" aria-hidden="true" />
+            <div className="signal-orbit orbit-b" aria-hidden="true" />
+            <div className="memory-core"><AudioLines size={27} /><span>OMI<br />MEMORY</span></div>
+            <div className="capability-list">
+              {capabilities.map(({ icon, label, detail }) => (
+                <div className="capability-row" key={label}>
+                  <span className="capability-icon">{icon}</span>
+                  <span><strong>{label}</strong><small>{detail}</small></span>
+                  <span className="capability-check" aria-hidden="true">↗</span>
                 </div>
-
-                {/* CTA buttons */}
-                <div style={{ display: "flex", gap: "14px", flexWrap: "wrap" }}>
-                  <a
-                    href="https://titanic-dashboard-analysiss.streamlit.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary"
-                    style={{
-                      display:    "inline-flex",
-                      alignItems: "center",
-                      gap:        "8px",
-                    }}
-                  >
-                    <ExternalLink size={13} />
-                    Live Demo
-                  </a>
-                  <a
-                    href="https://github.com/masood-mashu/titanic-dashboard"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-outline font-mono"
-                    style={{
-                      display:      "inline-flex",
-                      alignItems:   "center",
-                      gap:          "8px",
-                      fontSize:     "12px",
-                      padding:      "13px 24px",
-                      borderRadius: "3px",
-                    }}
-                  >
-                    <Github size={13} />
-                    GitHub
-                  </a>
-                </div>
-              </div>
-
-              {/* Right — feature grid */}
-              <div className="feature-tiles-grid">
-                {FEATURES.map((f, i) => (
-                  <m.div
-                    key={f.label}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.3 + i * 0.08 }}
-                    viewport={{ once: true }}
-                    className="feature-tile"
-                    style={{
-                      background: "var(--tag-bg)",
-                      border:     "1px solid var(--border)",
-                      padding:    "24px 20px",
-                      transition: "border-color 0.3s",
-                    }}
-                  >
-                    <div style={{ color: "var(--accent)", marginBottom: "10px" }}>
-                      {f.icon}
-                    </div>
-                    <div
-                      className="font-mono"
-                      style={{
-                        fontSize:      "11px",
-                        letterSpacing: "1px",
-                        textTransform: "uppercase",
-                        color:         "var(--text)",
-                        marginBottom:  "6px",
-                        fontWeight:    700,
-                      }}
-                    >
-                      {f.label}
-                    </div>
-                    <div
-                      style={{
-                        fontSize:   "12px",
-                        color:      "var(--text-muted)",
-                        lineHeight: "1.5",
-                      }}
-                    >
-                      {f.desc}
-                    </div>
-                  </m.div>
-                ))}
-              </div>
-
+              ))}
             </div>
           </div>
-        </m.div>
-
+        </m.article>
       </div>
-
     </section>
   )
 }
