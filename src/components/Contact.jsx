@@ -82,14 +82,14 @@ function Contact() {
                   letterSpacing: "2px",
                   textTransform: "uppercase",
                   padding:       "5px 14px",
-                  background:    "rgba(0, 245, 196, 0.08)",
+                  background:    "var(--tag-bg)",
                   color:         "var(--accent)",
-                  border:        "1px solid rgba(0, 245, 196, 0.3)",
+                  border:        "1px solid var(--border)",
                 }}
               >
                 {/* Pulsing dot */}
                 <span
-                  className="pulse-dot"
+                  className="status-dot"
                   style={{
                     width:        "6px",
                     height:       "6px",
@@ -123,10 +123,9 @@ function Contact() {
                 marginBottom: "36px",
               }}
             >
-              I'm currently open to{" "}
-              <span style={{ color: "var(--text)" }}>Data Analyst internships</span>{" "}
-              and off-campus opportunities. If you're looking for someone passionate
-              about data who loves building things — let's talk.
+          I'm currently open to{" "}
+          <span style={{ color: "var(--text)" }}>software engineering, applied AI, and data internships</span>.{" "}
+          I bring hands-on project work across APIs, AI workflows, and accessible interfaces.
             </p>
 
             {/* Resume CTA */}
