@@ -173,7 +173,7 @@ function Hero() {
           <span aria-hidden="true">
             I build&nbsp;
             {shouldReduceMotion ? (
-              <span style={{ color: "var(--accent)" }}>ML models.</span>
+              <span style={{ color: "var(--accent)" }}>useful AI products.</span>
             ) : (
               <TypeAnimation
                 sequence={HERO_TYPING_SEQUENCE}
