@@ -1,61 +1,68 @@
-import { m } from "framer-motion"
-import { ArrowUpRight, AudioLines, BrainCircuit, CalendarCheck, ShieldCheck } from "lucide-react"
+import { useState } from "react";
+import { ArrowUpRight, AudioLines, LockKeyhole } from "lucide-react";
+import { featuredProject } from "../data/projects";
 
-const capabilities = [
-  { icon: <AudioLines size={17} />, label: "Capture", detail: "Omi + browser transcripts" },
-  { icon: <BrainCircuit size={17} />, label: "Recall", detail: "Searchable meeting memory" },
-  { icon: <CalendarCheck size={17} />, label: "Follow through", detail: "Decisions and action items" },
-  { icon: <ShieldCheck size={17} />, label: "Privacy", detail: "Account-scoped workspaces" },
-]
+export default function FeaturedProject() {
+  const [activeStep, setActiveStep] = useState(2);
+  const active = featuredProject.architecture[activeStep];
 
-function FeaturedProject() {
   return (
-    <section className="featured-section" aria-labelledby="featured-title">
-      <div className="content-width">
-        <div className="section-label">// Featured work · 01</div>
-        <m.article
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65 }}
-          viewport={{ once: true, amount: 0.15 }}
-          className="card project-card featured-project"
-        >
-          <div className="featured-copy">
-            <div className="eyebrow"><span className="status-dot" /> HiDevs hackathon entry · live demo</div>
-            <h2 id="featured-title" className="font-display featured-title">OMI<span>MIND</span></h2>
-            <p className="featured-lede">A private memory for conversations.</p>
-            <p className="featured-description">
-              OMIMIND turns Omi and browser transcripts into searchable meeting context, grounded answers,
-              decisions, and follow-ups. Built with a React dashboard, FastAPI, Supabase Auth, Qdrant,
-              and Lyzr orchestration.
-            </p>
-            <div className="tag-list" aria-label="OMIMIND technologies">
-              {["React", "FastAPI", "Supabase", "Qdrant", "Lyzr"].map((item) => <span className="tag" key={item}>{item}</span>)}
-            </div>
-            <div className="featured-links">
-              <a className="btn-primary" href="https://omimind.vercel.app/" target="_blank" rel="noreferrer">Explore OMIMIND <ArrowUpRight size={15} /></a>
-              <a className="text-link" href="https://github.com/masood-mashu/omimind-2.0" target="_blank" rel="noreferrer">Source code <ArrowUpRight size={14} /></a>
-            </div>
-            <a className="hackathon-link" href="https://app.hidevs.xyz/hackathons/stop-prompting-solo-agents-hackathon-2026" target="_blank" rel="noreferrer">HiDevs · Stop Prompting, Solo Agents <ArrowUpRight size={13} /></a>
+    <section className="featured-section section-wrap" id="work" aria-labelledby="featured-title">
+      <div className="section-intro-row">
+        <div>
+          <p className="eyebrow section-kicker"><span className="eyebrow-mark" aria-hidden="true" /> Selected work / 01—04</p>
+          <h2 className="section-heading" id="featured-title">Ideas with an <em>implementation.</em></h2>
+        </div>
+        <p className="section-aside-copy">A few systems I’ve been building, from the first question through the working parts.</p>
+      </div>
+
+      <article className="featured-project project-paper">
+        <div className="feature-copy">
+          <div className="project-overline"><span className="project-number">{featuredProject.number}</span><span>{featuredProject.type}</span></div>
+          <h3 className="feature-name">OMI<span>MIND</span></h3>
+          <p className="feature-descriptor">{featuredProject.descriptor}</p>
+          <p className="feature-description">{featuredProject.description}</p>
+          <ul className="stack-list" aria-label="OMIMIND technologies">
+            {featuredProject.stack.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+          <div className="project-links feature-links">
+            <a className="button button-dark" href={featuredProject.live} target="_blank" rel="noopener noreferrer">Open live app <ArrowUpRight size={15} aria-hidden="true" /></a>
+            <a className="text-action" href={featuredProject.source} target="_blank" rel="noopener noreferrer">Source code <ArrowUpRight size={15} aria-hidden="true" /></a>
           </div>
-          <div className="featured-visual" aria-label="OMIMIND project capabilities">
-            <div className="signal-orbit orbit-a" aria-hidden="true" />
-            <div className="signal-orbit orbit-b" aria-hidden="true" />
-            <div className="memory-core"><AudioLines size={27} /><span>OMI<br />MEMORY</span></div>
-            <div className="capability-list">
-              {capabilities.map(({ icon, label, detail }) => (
-                <div className="capability-row" key={label}>
-                  <span className="capability-icon">{icon}</span>
-                  <span><strong>{label}</strong><small>{detail}</small></span>
-                  <span className="capability-check" aria-hidden="true">↗</span>
-                </div>
+          <p className="project-evidence feature-status">A read-only sample is available in the live app.</p>
+          <a className="event-reference" href={featuredProject.eventUrl} target="_blank" rel="noopener noreferrer">Built for {featuredProject.event} <ArrowUpRight size={13} aria-hidden="true" /></a>
+        </div>
+
+        <div className="feature-diagram-wrap">
+          <div className="diagram-heading"><span>System map</span><span>Private by account</span></div>
+          <div className="memory-flow" aria-label="OMIMIND conversation memory system map">
+            <div className="flow-source"><span className="flow-icon"><AudioLines size={19} aria-hidden="true" /></span><span>Omi +<br />browser</span></div>
+            <span className="flow-connector" aria-hidden="true"><i /></span>
+            <div className="flow-store"><span className="store-lines" aria-hidden="true"><i /><i /><i /></span><span>Qdrant<br /><small>scoped recall</small></span></div>
+            <span className="flow-connector flow-return" aria-hidden="true"><i /></span>
+            <div className="flow-answer"><span className="flow-icon"><LockKeyhole size={17} aria-hidden="true" /></span><span>Grounded<br />answer</span></div>
+          </div>
+          <div className="architecture-control">
+            <p className="control-label">Trace the flow <span>Choose a step</span></p>
+            <div className="flow-step-list" role="group" aria-label="OMIMIND architecture stages">
+              {featuredProject.architecture.map((step, index) => (
+                <button
+                  className={`flow-step${activeStep === index ? " is-active" : ""}`}
+                  type="button"
+                  key={step.name}
+                  onClick={() => setActiveStep(index)}
+                  aria-pressed={activeStep === index}
+                  aria-controls="flow-description"
+                >
+                  <span>0{index + 1}</span>{step.name}
+                </button>
               ))}
             </div>
+            <p className="flow-description" id="flow-description" aria-live="polite"><strong>{active.name}.</strong> {active.detail}</p>
           </div>
-        </m.article>
-      </div>
+          <div className="diagram-footnote"><span>01 / Context</span><span>Answer stays tied to its source</span></div>
+        </div>
+      </article>
     </section>
-  )
+  );
 }
-
-export default FeaturedProject

@@ -1,125 +1,54 @@
 # Mohammed Masood — Portfolio
 
-A modern, high-performance developer portfolio built with React + Vite, featuring a custom cursor, canvas particle system, dark/light mode, and smooth scroll animations.
+A single-page portfolio for my work in software engineering, applied AI, and data. Built with React 19 and Vite; deployed on Vercel.
 
-🔗 **Live:** [mohammed-masood.vercel.app](https://mohammed-masood.vercel.app)
-📄 **Resume:** Available via the portfolio's Resume button
+- **Live site:** [mohammed-masood.vercel.app](https://mohammed-masood.vercel.app)
+- **Resume:** [`public/Mohammed-Masood-Resume.pdf`](public/Mohammed-Masood-Resume.pdf)
+- **Design direction:** [DESIGN.md](DESIGN.md)
 
----
+## Selected work
 
-## ✨ Features
+- **OMIMIND** — Private conversation memory for Omi and browser transcripts. React, FastAPI, Supabase Auth, Qdrant, and Lyzr. The live app offers a read-only sample mode. [Live app](https://omimind.vercel.app/) · [Source](https://github.com/masood-mashu/omimind-2.0)
+- **Project Rainfall** — KSP Datathon prototype for routing natural-language questions across structured queries, relationship analysis, timelines, and narrative retrieval. [Demo](https://project-rainfall-60079554686.development.catalystserverless.in/app/index.html) · [Source](https://github.com/masood-mashu/datathon-2026)
+- **A11yFix** — OpenEnv-style reinforcement-learning environment for sequential accessibility repair. [Source](https://github.com/masood-mashu/a11yfix)
+- **RazP** — Payment-recovery prototype that separates AI interpretation from deterministic policy controls. [Demo](https://raz-p.vercel.app/) · [Source](https://github.com/masood-mashu/RazP)
 
-- 🖱️ **Custom cursor** — dot + ring with `mix-blend-mode: difference` and spring lag physics
-- 🌌 **Canvas particle system** — pure canvas, zero dependencies, mouse repel interaction
-- 🌗 **Dark / Light mode** — smooth theme toggle, all colors switch via CSS variables
-- 📜 **Scroll progress bar** — spring-smoothed accent bar fixed at the top
-- 🎢 **Marquee ticker** — skills scrolling between Hero and About, pauses on hover
-- 🎯 **Active section nav** — IntersectionObserver highlights current section in navbar
-- ✨ **Framer Motion** — staggered entrance animations + scroll-triggered reveals
-- 💡 **Skill proficiency labels** — Strong / Proficient / Familiar / Beginner
-- 🔔 **Pulsing availability badge** — Open to Opportunities in Contact section
-- 📱 **Fully responsive** — mobile hamburger menu with staggered link animations
-- 🔡 **Typing animation** — rotating roles in the hero section
+Project descriptions are based on the public source repositories. Counts and event details are shown only where the repository documents them. The system maps on this site are explanatory diagrams, not application screenshots.
 
----
+## Stack
 
-## 🎨 Design
+- React 19 + Vite 8
+- CSS custom properties and responsive layouts
+- Lucide icons
+- Node’s built-in test runner
 
-- **Palette:** `#080810` background · `#00f5c4` accent · `#7b61ff` accent2
-- **Fonts:** Syne (headings) · Space Mono (labels/code) · DM Sans (body)
-- **Style:** Dark-first, retro-futuristic, sharp edges, noise texture overlay, glow orbs
+The site has no backend or required runtime secrets. Google Fonts are loaded with system fallbacks; the content, navigation, resume, and project links remain usable when font hosting is unavailable.
 
----
+## Local development
 
-## 🛠️ Tech Stack
-
-| Technology | Purpose |
-|---|---|
-| React 19 + Vite 8 | Frontend framework & build tool |
-| Tailwind CSS | Utility-first styling |
-| Framer Motion | Animations & transitions |
-| Lucide React | Icon library |
-| React Type Animation | Typing effect in hero |
-| CSS Variables | Theming system (dark/light) |
-| Canvas API | Particle background |
-
----
-
-## 📁 Project Structure
-
-```
-masood-portfolio/
-├── public/
-│   ├── favicon.svg
-│   └── Mohammed-Masood-Resume.pdf
-├── src/
-│   ├── components/
-│   │   ├── Navbar.jsx           # Responsive nav + active section detection
-│   │   ├── Hero.jsx             # Landing section + typing animation
-│   │   ├── Marquee.jsx          # Scrolling skills ticker
-│   │   ├── About.jsx            # Bio + quick facts + stats
-│   │   ├── FeaturedProject.jsx  # Titanic Dashboard spotlight card
-│   │   ├── Projects.jsx         # All projects grid
-│   │   ├── Skills.jsx           # Animated skill bars with labels
-│   │   ├── Contact.jsx          # LinkedIn, GitHub, Email + resume CTA
-│   │   ├── Footer.jsx           # Minimal footer
-│   │   ├── CustomCursor.jsx     # Dot + ring cursor with spring physics
-│   │   ├── CanvasBg.jsx         # Canvas particle system with mouse repel
-│   │   └── ScrollProgress.jsx   # Spring-smoothed scroll indicator
-│   ├── context/
-│   │   └── ThemeContext.jsx     # Dark/light theme state
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css               # CSS variables + all global styles
-```
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js v20+
-- npm
-
-### Installation
+Requires Node.js 20+ and npm.
 
 ```bash
-# Clone the repository
-git clone https://github.com/masood-mashu/masood-portfolio.git
-
-# Navigate into the project
-cd masood-portfolio
-
-# Install dependencies
 npm install
-
-# Start the development server
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
-
-### Build for Production
+## Verification
 
 ```bash
+npm test
+npm run lint
 npm run build
 ```
 
----
+The test suite checks portfolio content integrity, unique project IDs, secure external URLs, and the included resume file. Browser QA and Lighthouse results should be recorded against the local or preview URL; no Lighthouse score is claimed in this README.
 
-## 🌐 Deployment
+## Deployment
 
-Deployed on **Vercel** — every push to `main` triggers an automatic deployment.
+Vercel can deploy the Vite app with the default settings: `npm run build` and `dist` as the output directory. The repository includes a single-page sitemap, robots file, favicon, and social preview graphic under `public/`.
 
----
+## Contact
 
-## 📬 Contact
-
-- **Portfolio:** [mohammed-masood.vercel.app](https://mohammed-masood.vercel.app)
-- **LinkedIn:** [linkedin.com/in/mohammed-masood-blr03](https://www.linkedin.com/in/mohammed-masood-blr03)
-- **GitHub:** [github.com/masood-mashu](https://github.com/masood-mashu)
-- **Email:** masoodmashu03@gmail.com
-
----
-
-> Built by Mohammed Masood — CSE (Data Science) @ BIT Bangalore
+- [Email Mohammed](mailto:masoodmashu03@gmail.com)
+- [GitHub](https://github.com/masood-mashu)
+- [LinkedIn](https://www.linkedin.com/in/mohammed-masood-blr03)

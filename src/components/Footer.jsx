@@ -1,53 +1,12 @@
-/**
- * Footer — Portfolio 2.0
- *
- * Visual DNA : HTML portfolio (Space Mono, border-top, accent color)
- * Clean, minimal — no clutter
- */
+import { ArrowUp } from "lucide-react";
 
-function Footer() {
-  const year = new Date().getFullYear()
-
+export default function Footer() {
   return (
-    <footer
-      style={{
-        borderTop:  "1px solid var(--border)",
-        padding:    "32px 60px",
-        display:    "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        position:   "relative",
-        zIndex:     2,
-      }}
-      className="footer-inner"
-    >
-      {/* Left */}
-      <span
-        className="font-mono"
-        style={{
-          fontSize:      "11px",
-          letterSpacing: "1px",
-          color:         "var(--text-muted)",
-        }}
-      >
-        © {year}{" "}
-        <span style={{ color: "var(--accent)" }}>Mohammed Masood</span>
-        {" "}— Built with React + Vite
-      </span>
-
-      {/* Right */}
-      <span
-        className="font-mono"
-        style={{
-          fontSize:      "11px",
-          letterSpacing: "1px",
-          color:         "var(--text-muted)",
-        }}
-      >
-        Bangalore, India 🇮🇳
-      </span>
+    <footer className="site-footer section-wrap">
+      <a className="footer-mark" href="#top">MM<span>.</span></a>
+      <span>Mohammed Masood · Bengaluru, India</span>
+      <span>Made with care and a healthy respect for edge cases.</span>
+      <a className="back-to-top" href="#top">Back to top <ArrowUp size={14} aria-hidden="true" /></a>
     </footer>
-  )
+  );
 }
-
-export default Footer

@@ -1,40 +1,38 @@
-import { createContext, useContext, useState, useEffect, useMemo } from "react"
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
-const ThemeContext = createContext()
-const THEME_STORAGE_KEY = "portfolio-theme"
+const ThemeContext = createContext(null);
+const THEME_STORAGE_KEY = "portfolio-theme";
 
 function getSavedTheme() {
   try {
-    const saved = window.localStorage.getItem(THEME_STORAGE_KEY)
-    if (saved === "dark") return true
-    if (saved === "light") return false
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === "dark") return true;
+    if (saved === "light") return false;
   } catch {
-    // Keep the theme usable when browser storage is disabled.
+    // The theme remains usable when browser storage is disabled.
   }
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? true
+  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
 }
 
 export function ThemeProvider({ children }) {
-  const [isDark, setIsDark] = useState(getSavedTheme)
+  const [isDark, setIsDark] = useState(getSavedTheme);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark)
-    document.documentElement.classList.toggle("light", !isDark)
+    document.documentElement.classList.toggle("dark", isDark);
     try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light")
+      window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
     } catch {
-      // The theme still applies for this visit without persistent storage.
+      // Keep the selected theme for this visit without persistent storage.
     }
-  }, [isDark])
+  }, [isDark]);
 
-  const value = useMemo(() => ({ isDark, setIsDark }), [isDark])
-
-  return (
-    <ThemeContext.Provider value={value}>
-      {children}
-    </ThemeContext.Provider>
-  )
+  const value = useMemo(() => ({ isDark, setIsDark }), [isDark]);
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const useTheme = () => useContext(ThemeContext)
+export function useTheme() {
+  const context = useContext(ThemeContext);
+  if (!context) throw new Error("useTheme must be used within a ThemeProvider");
+  return context;
+}

@@ -1,70 +1,39 @@
-import { ThemeProvider } from "./context/ThemeContext"
-import { LazyMotion, MotionConfig, domMax } from "framer-motion"
-
-// ── Fixed / background layer ──────────────────────────────
-import ScrollProgress  from "./components/ScrollProgress"
-
-// ── Layout ────────────────────────────────────────────────
-import Navbar          from "./components/Navbar"
-import Footer          from "./components/Footer"
-
-// ── Sections ──────────────────────────────────────────────
-import Hero            from "./components/Hero"
-import Marquee         from "./components/Marquee"
-import About           from "./components/About"
-import FeaturedProject from "./components/FeaturedProject"
-import Projects        from "./components/Projects"
-import Skills          from "./components/Skills"
-import Contact         from "./components/Contact"
-
-/**
- * App — Portfolio 2.0
- *
- * Layer order (z-index):
- *  1  — All section content (position relative, z-index 2)
- *  50 — Navbar (position fixed)
- *  9999 — ScrollProgress bar
- *
- * Decorative particle and glow layers are omitted so the project work stays in focus.
- */
+import { useState } from "react";
+import { ThemeProvider } from "./context/ThemeContext";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import FeaturedProject from "./components/FeaturedProject";
+import Projects from "./components/Projects";
+import About from "./components/About";
+import Skills from "./components/Skills";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+import "./App.css";
 
 function AppContent() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <div className="portfolio-root min-h-screen relative transition-colors duration-500">
-
-      {/* ── Fixed UI layer ─────────────────────────────── */}
-      <ScrollProgress />
-      {/* ── Navigation ────────────────────────────────── */}
-      <Navbar />
-
-      {/* ── Page content ──────────────────────────────── */}
-      <main style={{ position: "relative", zIndex: 2 }}>
+    <div className="site-shell">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
+      <main id="main-content">
         <Hero />
-        <Marquee />
-        <About />
         <FeaturedProject />
         <Projects />
+        <About />
         <Skills />
         <Contact />
       </main>
-
-      {/* ── Footer ────────────────────────────────────── */}
       <Footer />
-
     </div>
-  )
+  );
 }
 
-function App() {
+export default function App() {
   return (
     <ThemeProvider>
-      <LazyMotion features={domMax}>
-        <MotionConfig reducedMotion="user">
-          <AppContent />
-        </MotionConfig>
-      </LazyMotion>
+      <AppContent />
     </ThemeProvider>
-  )
+  );
 }
-
-export default App

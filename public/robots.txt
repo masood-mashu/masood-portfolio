@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mohammed-masood.vercel.app/sitemap.xml

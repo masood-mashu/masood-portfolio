@@ -1,145 +1,52 @@
-import { m, useReducedMotion } from "framer-motion"
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
-/**
- * Hero — Portfolio 2.0
- *
- * Visual direction: quiet field notes with one clear accent
- * Motion: restrained entrance transitions with reduced-motion support
- *
- * The first screen identifies Mohammed, his focus, and his current study stage.
- */
-
-// stagger container
-const containerVariants = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.15,
-    },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 28 },
-  show:   { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
-}
-
-const HERO_TAG = "Software engineering · Applied AI · Data"
-const HERO_NAME = {
-  first: "Mohammed",
-  last: "Masood",
-}
-const HERO_SUBTITLE = "Final-year B.E. Computer Science & Data Science · BIT Bangalore"
-const HERO_CTA_LINKS = [
-  {
-    href: "#projects",
-    className: "btn-primary",
-    label: "Explore my work",
-  },
-  {
-    href: "/Mohammed-Masood-Resume.pdf",
-    className: "btn-outline-dim font-display",
-    label: "Resume ↗",
-    style: { borderRadius: "3px" },
-    target: "_blank",
-    rel: "noopener noreferrer",
-  },
-]
-function Hero() {
-  const shouldReduceMotion = useReducedMotion()
-
+export default function Hero() {
   return (
-    <section
-      id="hero"
-      className="hero-section min-h-screen flex flex-col justify-center relative overflow-hidden"
-    >
-
-      {/* ── Content ──────────────────────────────────────── */}
-      <m.div
-        variants={shouldReduceMotion ? undefined : containerVariants}
-        initial={shouldReduceMotion ? false : "hidden"}
-        animate="show"
-        style={{ position: "relative", zIndex: 2, maxWidth: "900px" }}
-      >
-
-        {/* Focus areas */}
-        <m.div variants={shouldReduceMotion ? undefined : itemVariants}>
-          <span
-            className="font-mono text-xs tracking-widest uppercase"
-            style={{ color: "var(--accent)" }}
-          >
-            {HERO_TAG}
-          </span>
-        </m.div>
-
-        {/* Name */}
-        <m.h1
-          variants={shouldReduceMotion ? undefined : itemVariants}
-          className="font-display font-extrabold leading-none"
-          style={{
-            fontSize:    "clamp(40px, 8vw, 108px)",
-            marginTop:   "20px",
-            marginBottom: "8px",
-            color:       "var(--text)",
-          }}
-        >
-          {HERO_NAME.first}<br />
-          <span className="hero-gradient">{HERO_NAME.last}</span>
-        </m.h1>
-
-        {/* Subtitle */}
-        <m.p
-          variants={shouldReduceMotion ? undefined : itemVariants}
-          className="font-mono"
-          style={{
-            fontSize:     "14px",
-            color:        "var(--text-muted)",
-            letterSpacing: "3px",
-            textTransform: "uppercase",
-            marginBottom:  "36px",
-          }}
-        >
-          {HERO_SUBTITLE}
-        </m.p>
-
-        {/* Clear, static summary */}
-        <m.div
-          variants={shouldReduceMotion ? undefined : itemVariants}
-          style={{
-            maxWidth: "620px",
-            fontSize: "clamp(18px, 2.4vw, 24px)",
-            color: "var(--text-muted)",
-            marginBottom: "40px",
-            lineHeight: 1.65,
-            fontFamily: "'DM Sans', sans-serif",
-          }}
-        >
-          I build AI systems and data products with clear rules, useful interfaces, and tests.
-        </m.div>
-
-        {/* CTA buttons */}
-        <m.div
-          variants={shouldReduceMotion ? undefined : itemVariants}
-          style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}
-        >
-          {HERO_CTA_LINKS.map(({ href, className, label, rel, style, target }) => (
-            <a
-              key={label}
-              href={href}
-              className={className}
-              style={style}
-              target={target}
-              rel={rel}
-            >
-              {label}
+    <section className="hero-section section-wrap" id="top" aria-labelledby="hero-title">
+      <div className="hero-grid">
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="eyebrow-mark" aria-hidden="true" /> Software engineering · Applied AI · Data</p>
+          <h1 className="hero-title" id="hero-title">
+            Mohammed<br />
+            <span>Masood<span className="hero-period">.</span></span>
+          </h1>
+          <div className="hero-statement">
+            <span className="rule" aria-hidden="true" />
+            <p>I build thoughtful interfaces around systems that need to <em>work in the real world.</em></p>
+          </div>
+          <div className="hero-actions">
+            <a className="button button-dark" href="#work">Explore selected work <ArrowDown size={15} aria-hidden="true" /></a>
+            <a className="text-action" href="/Mohammed-Masood-Resume.pdf" target="_blank" rel="noopener noreferrer">
+              Resume <ArrowUpRight size={15} aria-hidden="true" />
             </a>
-          ))}
-        </m.div>
+          </div>
+        </div>
 
-      </m.div>
-
+        <aside className="hero-aside" aria-label="A map of my work">
+          <div className="aside-topline"><span>Field notes / 01</span><span>Bengaluru, IN</span></div>
+          <div className="hero-map">
+            <svg className="hero-map-lines" viewBox="0 0 440 340" fill="none" aria-hidden="true">
+              <path d="M67 87H188C212 87 217 104 217 126V162C217 184 231 198 255 198H371" />
+              <path d="M67 167H146C169 167 178 180 178 200V236C178 259 194 274 217 274H371" />
+              <path d="M67 247H117C140 247 145 239 145 221V203C145 181 159 167 181 167H371" />
+              <path className="map-route" d="M67 87H188C212 87 217 104 217 126V162C217 184 231 198 255 198H371" />
+            </svg>
+            <div className="map-origin"><span className="origin-pulse" aria-hidden="true" /><span>QUESTION<br />OR SIGNAL</span></div>
+            <div className="map-node node-one"><i aria-hidden="true">01</i><span>Understand</span></div>
+            <div className="map-node node-two"><i aria-hidden="true">02</i><span>Build</span></div>
+            <div className="map-node node-three"><i aria-hidden="true">03</i><span>Verify</span></div>
+            <div className="map-output"><span className="output-glyph" aria-hidden="true">↗</span><span>USEFUL<br />OUTCOME</span></div>
+            <span className="map-coordinate coordinate-a">12°58' N</span>
+              <span className="map-coordinate coordinate-b">77°35' E</span>
+          </div>
+          <div className="aside-caption"><span>How I like to work</span><p>Make the logic visible. Keep the human in the loop.</p></div>
+        </aside>
+      </div>
+      <div className="hero-bottomline">
+        <span>Final-year CSE (Data Science) student<br />Bangalore Institute of Technology</span>
+        <a href="#work" aria-label="Scroll to selected work">Scroll to the work <ArrowDown size={14} aria-hidden="true" /></a>
+        <span className="hero-edition">Portfolio / 2026</span>
+      </div>
     </section>
-  )
+  );
 }
-
-export default Hero
