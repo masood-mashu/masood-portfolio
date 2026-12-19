@@ -11,13 +11,16 @@ function getSavedTheme() {
   } catch {
     // The theme remains usable when browser storage is disabled.
   }
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+  return true;
 }
 
 export function ThemeProvider({ children }) {
   const [isDark, setIsDark] = useState(getSavedTheme);
 
   useEffect(() => {
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", isDark ? "#08090b" : "#f7f8fc");
     document.documentElement.classList.toggle("dark", isDark);
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
@@ -27,7 +30,9 @@ export function ThemeProvider({ children }) {
   }, [isDark]);
 
   const value = useMemo(() => ({ isDark, setIsDark }), [isDark]);
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+  );
 }
 
 // eslint-disable-next-line react-refresh/only-export-components

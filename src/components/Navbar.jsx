@@ -1,75 +1,114 @@
-import { useEffect, useRef } from "react";
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Menu, Moon, Sun, X, Download } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 
-const links = [
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Toolkit", href: "#toolkit" },
-  { label: "Contact", href: "#contact" },
-];
+const links = { top: "Home", work: "Work", about: "About", contact: "Contact" };
 
 export default function Navbar({ menuOpen, setMenuOpen }) {
   const { isDark, setIsDark } = useTheme();
-  const menuButtonRef = useRef(null);
-
+  const [active, setActive] = useState("top");
+  const toggle = useRef(null);
+  const header = useRef(null);
   useEffect(() => {
-    function onKeyDown(event) {
-      if (event.key === "Escape" && menuOpen) {
+    function scroll() {
+      const current = Object.keys(links)
+        .filter(
+          (id) =>
+            document.getElementById(id)?.getBoundingClientRect().top <=
+            innerHeight * 0.36,
+        )
+        .pop();
+      setActive(
+        innerHeight + scrollY >= document.documentElement.scrollHeight - 4
+          ? "contact"
+          : current || "top",
+      );
+    }
+    function escape(e) {
+      if (e.key === "Escape" && menuOpen) {
         setMenuOpen(false);
-        menuButtonRef.current?.focus();
+        toggle.current.focus();
       }
     }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    function outside(e) {
+      if (!header.current.contains(e.target)) setMenuOpen(false);
+    }
+    scroll();
+    window.addEventListener("scroll", scroll, { passive: true });
+    document.addEventListener("keydown", escape);
+    document.addEventListener("pointerdown", outside);
+    return () => {
+      window.removeEventListener("scroll", scroll);
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("pointerdown", outside);
+    };
   }, [menuOpen, setMenuOpen]);
-
-  function closeMenu() {
-    setMenuOpen(false);
-  }
-
   return (
-    <header className="site-header">
-      <div className="nav-wrap">
-        <a className="wordmark" href="#top" onClick={closeMenu} aria-label="Mohammed Masood, home">
-          <span className="wordmark-mark" aria-hidden="true">M.</span>
-          <span>Mohammed Masood</span>
+    <header
+      ref={header}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setMenuOpen(false);
+      }}
+    >
+      <div className="wrap bar">
+        <a
+          href="#top"
+          className="logo"
+          aria-label="Mohammed Masood, home"
+          onClick={() => setMenuOpen(false)}
+        >
+          <svg
+            viewBox="0 0 76 34"
+            width="68"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 31 8 3h8l4 14L31 3h8l4 14L54 3h8l-8 28h-8l4-14-10 12-4-14-5 16h-8l4-14-10 12-4-14-5 16z" />
+            <circle fill="var(--blue)" cx="63" cy="27" r="4.4" />
+          </svg>
         </a>
-
-        <nav className={`primary-nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation" id="site-navigation">
-          {links.map((link, index) => (
-            <a className="nav-link" href={link.href} key={link.href} onClick={closeMenu}>
-              <span className="nav-index">0{index + 1}</span>{link.label}
-            </a>
-          ))}
-          <a className="nav-resume" href="/Mohammed-Masood-Resume.pdf" target="_blank" rel="noopener noreferrer">
-            Resume <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
-        </nav>
-
-        <div className="nav-tools">
+        <div className="tools">
           <button
-            type="button"
-            className="theme-toggle"
+            className="round theme"
+            title="Change theme"
+            aria-label={
+              isDark ? "Switch to light theme" : "Switch to dark theme"
+            }
             onClick={() => setIsDark(!isDark)}
-            aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
-            title={`Switch to ${isDark ? "light" : "dark"} theme`}
-            aria-pressed={isDark}
           >
-            {isDark ? <Sun size={17} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+            {isDark ? <Sun /> : <Moon />}
           </button>
-          <button
-            type="button"
-            ref={menuButtonRef}
-            className="menu-toggle"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={menuOpen}
-            aria-controls="site-navigation"
+          <a
+            href="/Mohammed-Masood-Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pill resume"
           >
-            {menuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
+            Résumé <Download size={16} />
+          </a>
+          <button
+            ref={toggle}
+            className="round hamburger"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="nav"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <X /> : <Menu />}
           </button>
         </div>
+        <nav aria-label="Main" id="nav" className={menuOpen ? "open" : ""}>
+          {Object.entries(links).map(([id, name]) => (
+            <a
+              key={id}
+              aria-current={active === id ? "location" : undefined}
+              onClick={() => setMenuOpen(false)}
+              href={"#" + id}
+            >
+              {name}
+            </a>
+          ))}
+        </nav>
       </div>
     </header>
   );

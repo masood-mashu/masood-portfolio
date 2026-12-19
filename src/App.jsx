@@ -2,7 +2,6 @@ import { useState } from "react";
 import { ThemeProvider } from "./context/ThemeContext";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import FeaturedProject from "./components/FeaturedProject";
 import Projects from "./components/Projects";
 import About from "./components/About";
 import Skills from "./components/Skills";
@@ -15,11 +14,12 @@ function AppContent() {
 
   return (
     <div className="site-shell">
-      <a className="skip-link" href="#main-content">Skip to content</a>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <main id="main-content">
         <Hero />
-        <FeaturedProject />
         <Projects />
         <About />
         <Skills />

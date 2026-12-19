@@ -1,35 +1,112 @@
-:root {
-  font-family: "DM Sans", Arial, sans-serif;
-  color: #1b211e;
-  background: #eeece4;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-optical-sizing: auto;
-  scroll-behavior: smooth;
-  scroll-padding-top: 88px;
-  color-scheme: light;
+@font-face {
+  font-family: DM;
+  src: url(/fonts/dm.woff2) format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
 }
-
-* { box-sizing: border-box; }
-html, body, #root { min-width: 320px; min-height: 100%; margin: 0; }
-body { min-height: 100vh; }
-button, a { font: inherit; }
-button { color: inherit; }
-a { color: inherit; }
-::selection { color: #fffaf1; background: #c45134; }
-
+@font-face {
+  font-family: Plex;
+  src: url(/fonts/plex.woff2) format("woff2");
+  font-display: swap;
+}
+:root {
+  font:
+    16px/1.55 DM,
+    Arial,
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  --bg: #f7f8fc;
+  --text: #0f1116;
+  --muted: #535967;
+  --line: #d7dae2;
+  --card: #edeff6;
+  --blue: #3059dc;
+  --highlight: #2852dc;
+  --status: #087c50;
+  --mono: Plex, monospace;
+  --header: 88px;
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header);
+  -webkit-font-smoothing: antialiased;
+}
+:root.dark {
+  --bg: #08090b;
+  --text: #f5f6fa;
+  --muted: #a1a6b2;
+  --line: #24262e;
+  --card: #111318;
+  --blue: #426fff;
+  --highlight: #86a3ff;
+  --status: #56eaa8;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+svg {
+  flex-shrink: 0;
+}
+button {
+  font: inherit;
+  border: 0;
+  color: inherit;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+  touch-action: manipulation;
+}
 :focus-visible {
-  outline: 2px solid var(--accent, #bd4f34);
+  outline: 3px solid var(--highlight);
   outline-offset: 4px;
 }
-
+::selection {
+  background: #426cff;
+  color: white;
+}
+.skip-link {
+  position: fixed;
+  top: -200px;
+  left: 10px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 12px;
+  z-index: 50;
+}
+.skip-link:focus {
+  top: 10px;
+}
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  *::after,
+  *::before {
+    animation: none !important;
+    transition: none !important;
   }
 }

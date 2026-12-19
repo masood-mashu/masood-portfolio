@@ -1,12 +1,25 @@
-import { ArrowUp } from "lucide-react";
-
+import { ChevronsUp } from "lucide-react";
 export default function Footer() {
   return (
-    <footer className="site-footer section-wrap">
-      <a className="footer-mark" href="#top">MM<span>.</span></a>
-      <span>Mohammed Masood · Bengaluru, India</span>
-      <span>Made with care and a healthy respect for edge cases.</span>
-      <a className="back-to-top" href="#top">Back to top <ArrowUp size={14} aria-hidden="true" /></a>
+    <footer className="wrap">
+      <span>© {new Date().getFullYear()} Mohammed Masood</span>
+      <a
+        href="https://github.com/masood-mashu"
+        target="_blank"
+        rel="noreferrer"
+      >
+        GitHub
+      </a>
+      <a
+        href="https://www.linkedin.com/in/mohammed-masood-blr03"
+        target="_blank"
+        rel="noreferrer"
+      >
+        LinkedIn
+      </a>
+      <a href="#top" className="round" aria-label="Back to top">
+        <ChevronsUp />
+      </a>
     </footer>
   );
 }
