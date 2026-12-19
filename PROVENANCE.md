@@ -4,7 +4,7 @@
 
 Base revision c09bb35499185be380e9ec7e6dcb1e1a495657b2 in masood-mashu/masood-portfolio. The public résumé supplied education, internship and competition details. The existing contact links, demo targets and PDF are retained.
 
-The implementation summaries refer to the project READMEs for [OMIMIND](https://github.com/masood-mashu/omimind-2.0), [Project Rainfall](https://github.com/masood-mashu/datathon-2026), [A11yFix](https://github.com/masood-mashu/a11yfix) and [RazP](https://github.com/masood-mashu/RazP). The test counts on project pages describe those projects' documented results. The examples use invented inputs for illustration and contain no user transcripts, police records or payment records. Availability reflects the existing internship search.
+The implementation summaries refer to the project READMEs for [OMIMIND](https://github.com/masood-mashu/omimind-2.0), [Project Rainfall](https://github.com/masood-mashu/datathon-2026), [A11yFix](https://github.com/masood-mashu/a11yfix) and [RazP](https://github.com/masood-mashu/RazP). The test counts on project pages describe those projects' documented results. The examples use invented inputs for illustration and contain no user transcripts, police records or payment records. Availability includes internships and full-time roles.
 
 ## Design and assets
 

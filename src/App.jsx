@@ -1,16 +1,26 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ThemeProvider } from "./context/ThemeContext";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
 import About from "./components/About";
-import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import "./App.css";
+import "./components/work.css";
 
 function AppContent() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    // On a cold load, the browser can resolve the fragment before React mounts.
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (!target) return;
+    const frame = requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   return (
     <div className="site-shell">
@@ -22,7 +32,6 @@ function AppContent() {
         <Hero />
         <Projects />
         <About />
-        <Skills />
         <Contact />
       </main>
       <Footer />

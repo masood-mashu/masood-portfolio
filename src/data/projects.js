@@ -67,10 +67,3 @@ export const projects = [
     evidence: "99 automated invariant and security tests",
   },
 ];
-
-export const toolkit = [
-  { label: "Languages & data", items: ["Python", "JavaScript", "SQL", "Pandas", "Scikit-learn"] },
-  { label: "Applied AI", items: ["Retrieval", "LLM integration", "Agent workflows", "Qdrant", "Gemini"] },
-  { label: "Product engineering", items: ["React", "FastAPI", "REST APIs", "Pydantic", "Accessible UI"] },
-  { label: "Systems & quality", items: ["PostgreSQL", "Supabase", "Docker", "Pytest", "Git"] },
-];

@@ -7,17 +7,18 @@ export default function About() {
           About me<span>.</span>
         </h2>
         <p className="lead">
-          I’m Mohammed, a final-year computer science student in Bengaluru.
-          Friends call me Mashu.
+          I’m a final-year computer science student specializing in data science
+          at Bangalore Institute of Technology.
         </p>
         <p>
-          I like building software around small, practical questions. Can I
-          trace an answer back to a meeting? Can an agent find a missing button
-          label? What happens if a payment event arrives twice?
+          I build web applications with React, Python and FastAPI. I’m
+          especially interested in what happens when an AI system has too little
+          information to give a reliable answer.
         </p>
         <p>
-          That curiosity takes me from the database to the interface, with tests
-          for the cases I’m most likely to miss.
+          In OMIMIND, that meant showing which part of a meeting supported an
+          answer. In RazP, it meant writing rules that can reject a model’s
+          recommendation before it reaches a customer.
         </p>
       </div>
       <div className="history">

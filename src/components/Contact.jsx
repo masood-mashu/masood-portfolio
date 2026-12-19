@@ -15,13 +15,14 @@ export default function Contact() {
     <section className="block wrap" id="contact">
       <div className="available">
         <i />
-        Open to internships
+        Open to internships & full-time roles
       </div>
       <h2>
         Let’s talk<span>.</span>
       </h2>
       <p>
-        I’m looking for software engineering, applied AI and data internships.
+        I’m interested in software engineering, applied AI and data roles. If
+        you’re hiring, I’d love to hear about your team.
       </p>
       <div className="reach">
         <a href={"mailto:" + email}>

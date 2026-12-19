@@ -473,7 +473,7 @@ footer a:hover,
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 66px 3vw;
 }
-.projects button {
+.explore {
   display: block;
   width: 100%;
   text-align: left;
@@ -673,8 +673,7 @@ summary {
 .split p + p {
   margin-top: 15px;
 }
-.history > div,
-.skills > div {
+.history > div {
   padding-bottom: 22px;
   border-bottom: 1px solid var(--line);
   margin-bottom: 23px;
@@ -688,16 +687,14 @@ summary {
   margin-top: 1px;
 }
 .history p,
-.history ul,
-.skills p {
+.history ul {
   margin-top: 6px;
 }
 .history p + p {
   margin-top: 8px;
 }
 .history li,
-.history p,
-.skills p {
+.history p {
   font-size: 1.025rem;
 }
 .history ul {
@@ -706,8 +703,7 @@ summary {
 .history li + li {
   margin-top: 6px;
 }
-.history > div:last-child,
-.skills > div:last-child {
+.history > div:last-child {
   padding: 0;
   border: 0;
   margin: 0;

@@ -28,7 +28,7 @@ export default function Hero() {
       <div className="intro">
         <div className="available">
           <i />
-          Open to internships
+          Open to internships & full-time roles
         </div>
         <h1 id="name">
           Mohammed
@@ -36,8 +36,9 @@ export default function Hero() {
           Masood<span>.</span>
         </h1>
         <p>
-          I’m a <strong>full-stack developer</strong> building applied AI tools
-          for meeting memory, accessibility and payments.
+          I’m a <strong>full-stack developer</strong> in Bengaluru. I build AI
+          tools that help people search meetings, fix accessibility issues and
+          recover failed payments.
         </p>
         <div className="actions">
           <a className="pill primary" href="#work">

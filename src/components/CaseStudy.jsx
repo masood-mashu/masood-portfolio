@@ -37,16 +37,6 @@ export default function CaseStudy({ project, close }) {
           <p>{detail.problem}</p>
           <h3>How I built it</h3>
           <p>{detail.choice}</p>
-          {project.architecture[0]?.detail && (
-            <details>
-              <summary>Trace the architecture</summary>
-              {project.architecture.map((node) => (
-                <p key={node.name}>
-                  <strong>{node.name}.</strong> {node.detail}
-                </p>
-              ))}
-            </details>
-          )}
           <div className="example">
             <div className="label">
               Illustrative example{" "}
