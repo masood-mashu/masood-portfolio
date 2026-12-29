@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Network, Accessibility, ShieldCheck, AudioLines } from "lucide-react";
 import { featuredProject, projects } from "../data/projects";
+import CaseStudy from "./CaseStudy";
 import FeaturedProject from "./FeaturedProject";
 
 const deck = [featuredProject, ...projects];
@@ -23,6 +24,7 @@ function SystemMap({ project }) {
 }
 
 export default function Projects() {
+  const [open, select] = useState(null);
   const [index, setIndex] = useState(0);
   const start = useRef(null);
   const project = deck[index];
@@ -63,6 +65,9 @@ export default function Projects() {
               {project.descriptor && <p className="descriptor">{project.descriptor}</p>}
               <p>{project.description}</p>
               <ul className="stack">{project.stack.map(item => <li key={item}>{item}</li>)}</ul>
+              <button className="text-action case-trigger" aria-haspopup="dialog" onClick={() => select(project)}>
+                {project === featuredProject ? "Explore a sample meeting" : "Explore the case study"} <ArrowUpRight size={16}/>
+              </button>
               <div className="actions">
                 {project.live && <a className="pill" href={project.live} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15}/></a>}
                 <a className="pill glass" href={project.source} target="_blank" rel="noreferrer">Source code <ArrowUpRight size={15}/></a>
@@ -79,6 +84,7 @@ export default function Projects() {
           <div className="deck-tabs">{deck.map((p,i) => <button key={p.name} onClick={() => setIndex(i)} aria-pressed={i===index}>{p.name}</button>)}</div>
         </div>
       </div>
+      {open && <CaseStudy project={open} close={() => select(null)} />}
     </section>
   );
 }

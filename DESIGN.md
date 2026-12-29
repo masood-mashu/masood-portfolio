@@ -4,6 +4,8 @@
 
 Mohammed’s M. monogram and coral dot lead the composition. The letter becomes a floating character over a blue sky. A paper plane connects the character to the three steps of his engineering process. Keep the field notes, Bengaluru coordinates and numbered engineering diagrams tied to Mohammed’s work.
 
+The interactive point cloud sits beside the biography. Each project opens a keyboard-accessible case study with its original artwork and interactive examples.
+
 The visual reference is the [Sitepeel analysis of andikadevs.space](https://sitepeel.dev/design-md/andikadevs.space/). Its measured tokens live in `src/tokens.css`. The six decorative cloud WebPs in `public/sky` came from the reference extraction. Verify permission or replace those files before public deployment. The monogram, portrait, project copy and contact information belong to this portfolio.
 
 ## Layout

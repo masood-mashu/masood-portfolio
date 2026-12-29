@@ -13,7 +13,7 @@ A single-page portfolio for my work in software engineering, applied AI, and dat
 - **A11yFix** — OpenEnv-style reinforcement-learning environment for sequential accessibility repair. [Source](https://github.com/masood-mashu/a11yfix)
 - **RazP** — Payment-recovery prototype that separates AI interpretation from deterministic policy controls. [Demo](https://raz-p.vercel.app/) · [Source](https://github.com/masood-mashu/RazP)
 
-Project descriptions are based on the public source repositories. Counts and event details are shown only where the repository documents them. The system maps on this site are explanatory diagrams, not application screenshots.
+Project descriptions are based on the public source repositories. Counts and event details are shown only where the repository documents them. The diagrams explain how the systems work. Each case study includes a local interactive example with illustrative inputs. See [content and asset sources](PROVENANCE.md).
 
 ## Stack
 

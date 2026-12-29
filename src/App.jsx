@@ -9,9 +9,16 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import { Identity, Journey, Results, Paint } from "./components/Scenes";
 import "./App.css";
+import "./components/work.css";
 
 function AppContent() {
   const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (!target) return;
+    const frame = requestAnimationFrame(() => target.scrollIntoView({ behavior: "instant" }));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const scenes = [...document.querySelectorAll("[data-scene]")];
@@ -81,7 +88,7 @@ function AppContent() {
       <main id="main-content">
         <Hero />
         <Identity />
-        <About />
+        <About paused={paused} />
         <Paint />
         <Projects />
         <Journey />
