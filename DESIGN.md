@@ -1,20 +1,32 @@
-# Mohammed Masood · portfolio design
+# Portfolio design direction
 
-## Direction
+## Sky, paper and sea
 
-The first screen gives a recruiter the name, area of work, internship availability, projects, résumé and contact links. Reviewers who want to inspect the engineering can open any of four short case studies. Each one shows a decision, a small example and the source.
+Mohammed’s M. monogram and coral dot lead the composition. The letter becomes a floating character over a blue sky. A paper plane connects the character to the three steps of his engineering process. Keep the field notes, Bengaluru coordinates and numbered engineering diagrams tied to Mohammed’s work.
 
-I considered an expanded editorial field guide, a developer terminal and a gallery of interactive geometry. The field guide kept the old hierarchy but gave abstract process diagrams too much space. The terminal made basic browsing depend on a programming metaphor. The gallery leaves ordinary links and native scrolling in charge of navigation and gives the opening screen one live coding example.
+The interactive point cloud sits beside the biography. Each project opens a keyboard-accessible case study with its original artwork and interactive examples.
 
-## System
+The visual reference is the [Sitepeel analysis of andikadevs.space](https://sitepeel.dev/design-md/andikadevs.space/). Its measured tokens live in `src/tokens.css`. The six decorative cloud WebPs in `public/sky` came from the reference extraction. Verify permission or replace those files before public deployment. The monogram, portrait, project copy and contact information belong to this portfolio.
 
-- Warm white on near-black with cobalt actions. Light mode uses dark ink on a cool gray surface. A green marker accompanies a written availability label.
-- DM Sans handles primary text and large tightly spaced names. IBM Plex Mono handles the clock and captions. Files and open font licenses are in public/fonts.
-- A wide two-column introduction collapses at 740px. On small screens the name, links and primary action come before the visualization.
-- A small custom Canvas renderer samples a closed curve, computes a local frame and projects circles along it into a density buffer. Drag, the arrow keys or the shape controls change the view. Motion stops when the canvas is off screen. Reduced motion starts paused.
-- Original SVGs express the four problems through a waveform, a connected terrain, an access symbol and a stack of policy checks. The examples are illustrative and make no network calls.
-- OMIMIND includes an interactive architecture walkthrough. Each project shows its full technology list and direct links. The old #toolkit bookmark reaches the project stacks. The native dialog keeps the project in context. Escape and the close button dismiss it. The page keeps the existing public PDF and contact routes.
+## Layout
 
-## Editing
+- Keep the centred 1320px container, fluid 4vw gutters and 10vw section spacing. Paper uses #FFF9F1 and ink #060606. The main blue is #3F8FD6. Dark mode changes the base to #0B1733. The selected theme persists under portfolio-theme.
+- Bricolage Grotesque at weights 800 and 300 sets the main hierarchy. Space Grotesk carries prose, JetBrains Mono labels and Caveat notes. Local fonts and licence notices are under public/fonts.
+- The opening leads to the portrait, biography, principles and tool belt. To replace the temporary photo, update public/portrait.jpg and the portrait outline in src/components/Scenes.jsx. A transparent portrait can use an image without the clip path.
+- Work pairs a draggable deck of system maps with real project details and source links. Keep OMIMIND’s interactive stages keyboard accessible. Preserve navigation by arrow keys, visible buttons and project name.
+- The process route uses Understand, Build and Verify. The results cards use the OMIMIND stage count and the source-backed A11yFix and RazP test counts. Render all toolkit groups before the contact band and three wave layers.
+- Keep the desktop navigation pill, bottom navigation at 760px and below, accessible focus indicators, large tap areas and native scrolling. Reduced motion and the pause control present the full narrative in ordinary document flow. Progress for sticky scenes is derived from scroll position once per animation frame.
 
-Project links, stack, evidence and OMIMIND architecture live in src/data/projects.js. Project narratives and sample choices live in src/data/studies.js. Keep the number keys in sync. Check both themes, narrow viewports, keyboard focus and a production build before changing the public site.
+## Content rules
+
+- Treat project repositories as the primary source for implementation details and test counts.
+- Describe Rainfall as a prototype and call out its synthetic FIR records.
+- Describe A11yFix as a sequential repair environment, not a production accessibility scanner.
+- Keep RazP’s model proposal separate from deterministic financial controls.
+- Keep private account data, credentials, and environment variables out of portfolio copy and previews.
+- Do not imply adoption, employment, production use, or performance beyond what the source documents establish.
+- Use a live link only for a public project URL; pair it with a clearly named source link.
+
+## Frontend implementation
+
+React + Vite are retained. Project copy and technology lists live in `src/data/projects.js`. The theme uses CSS custom properties; project maps are authored as small DOM/CSS diagrams. No animation, form, or backend dependency is required for the primary visitor journey.

@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Pause, Play, Rotate3D } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 import { renderer, sample } from "./field";
 const names = ["Trefoil", "Infinity", "Ripple"];
-export default function Sculpture() {
+export default function Sculpture({ frozen }) {
   const canvas = useRef(null),
     drag = useRef(null),
     control = useRef({ x: 0, y: 0, paused: false });
@@ -13,9 +13,9 @@ export default function Sculpture() {
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   useEffect(() => {
-    control.current.paused = paused;
+    control.current.paused = paused || frozen;
     control.current.refresh?.();
-  }, [paused]);
+  }, [paused, frozen]);
   useEffect(() => {
     const el = canvas.current,
       model = control.current;
@@ -131,10 +131,11 @@ export default function Sculpture() {
           <ChevronRight />
         </button>
         <button
-          aria-label={paused ? "Play motion" : "Pause motion"}
+          disabled={frozen}
+          aria-label={paused || frozen ? "Play sculpture" : "Pause sculpture"}
           onClick={() => pause(!paused)}
         >
-          {paused ? <Play /> : <Pause />}
+          {paused || frozen ? <Play /> : <Pause />}
         </button>
       </div>
     </>

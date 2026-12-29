@@ -13,7 +13,7 @@ A single-page portfolio for my work in software engineering, applied AI, and dat
 - **A11yFix** — OpenEnv-style reinforcement-learning environment for sequential accessibility repair. [Source](https://github.com/masood-mashu/a11yfix)
 - **RazP** — Payment-recovery prototype that separates AI interpretation from deterministic policy controls. [Demo](https://raz-p.vercel.app/) · [Source](https://github.com/masood-mashu/RazP)
 
-Project descriptions are based on the public source repositories. Counts and event details are shown only where the repository documents them. Each case study has a local interactive example with illustrative inputs. See [design and test notes](PROVENANCE.md).
+Project descriptions are based on the public source repositories. Counts and event details are shown only where the repository documents them. The diagrams explain how the systems work. Each case study includes a local interactive example with illustrative inputs. See [content and asset sources](PROVENANCE.md).
 
 ## Stack
 
@@ -22,14 +22,14 @@ Project descriptions are based on the public source repositories. Counts and eve
 - Lucide icons
 - Node’s built-in test runner
 
-The site has no backend or required runtime secrets. DM Sans and IBM Plex Mono are self-hosted with system fallbacks. The rotating hero uses the Canvas 2D API.
+The site has no backend or required runtime secrets. The four font families are self-hosted with system fallbacks. Their SIL Open Font Licences are included in public/fonts.
 
 ## Local development
 
-Use Node.js 22.12+ or 24 and npm.
+Requires Node.js 20+ and npm.
 
 ```bash
-npm ci
+npm install
 npm run dev
 ```
 
@@ -41,7 +41,7 @@ npm run lint
 npm run build
 ```
 
-The test suite checks portfolio content integrity, unique project IDs, secure external URLs, the included resume file, case study examples and point-cloud rendering. Browser QA and Lighthouse results should be recorded against the local or preview URL; no Lighthouse score is claimed in this README.
+The test suite checks portfolio content integrity, unique project IDs, secure external URLs, and the included resume file. Browser QA and Lighthouse results should be recorded against the local or preview URL; no Lighthouse score is claimed in this README.
 
 ## Deployment
 

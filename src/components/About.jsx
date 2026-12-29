@@ -1,25 +1,27 @@
-import { Trophy, GraduationCap, BriefcaseBusiness } from "lucide-react";
-export default function About() {
+import Sculpture from "./Sculpture";
+import { ArrowUpRight, GraduationCap, MapPin, BriefcaseBusiness, Trophy } from "lucide-react";
+
+export default function About({ paused }) {
   return (
-    <section className="block wrap split" id="about">
-      <div>
-        <h2>
-          About me<span>.</span>
-        </h2>
-        <p className="lead">
-          I’m a final-year computer science student specializing in data science
-          at Bangalore Institute of Technology.
-        </p>
-        <p>
-          I build web applications with React, Python and FastAPI. I’m
-          especially interested in what happens when an AI system has too little
-          information to give a reliable answer.
-        </p>
-        <p>
-          In OMIMIND, that meant showing which part of a meeting supported an
-          answer. In RazP, it meant writing rules that can reject a model’s
-          recommendation before it reaches a customer.
-        </p>
+    <section className="about-section section-wrap" id="bio" aria-labelledby="about-title">
+      <div className="about-grid">
+        <div className="about-heading-block">
+          <p className="eyebrow section-kicker"><span className="eyebrow-mark" aria-hidden="true" /> A little context</p>
+          <h2 className="section-heading" id="about-title" aria-label="Curious about how things hold up.">Curious about<br />how things <em>hold up.</em></h2>
+        </div>
+        <div className="profile-columns">
+        <div className="sculpture"><Sculpture frozen={paused} /></div>
+        <div className="about-body">
+          <p className="about-lede">I’m a final-year Computer Science and Engineering student in Bengaluru, working across software, data, and applied AI.</p>
+          <p>I’m drawn to problems where the answer needs more than a clever model: useful context, clear boundaries, reliable behavior, and an interface that helps someone make sense of the result.</p>
+          <p>That usually means following an idea past the prototype—into the data flow, the failure cases, and the small details a person has to trust.</p>
+          <p>I build web applications with React, Python and FastAPI. In OMIMIND, I show which part of a meeting supports an answer. In RazP, I wrote rules that can reject a model’s recommendation before it reaches a customer.</p>
+          <div className="about-facts">
+            <div className="about-fact"><MapPin size={16} aria-hidden="true" /><span><small>Based in</small>Bengaluru, India</span></div>
+          </div>
+          <a className="text-action about-github" href="https://github.com/masood-mashu" target="_blank" rel="noopener noreferrer">A closer look at the code <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </div>
+      </div>
       </div>
       <div className="history">
         <div>
@@ -54,6 +56,11 @@ export default function About() {
             </ul>
           </div>
         </div>
+      </div>
+      <div className="principles-row" aria-label="Engineering principles">
+        <span>01 <strong>Evidence before confidence</strong></span>
+        <span>02 <strong>Rules where they matter</strong></span>
+        <span>03 <strong>Useful over impressive</strong></span>
       </div>
     </section>
   );

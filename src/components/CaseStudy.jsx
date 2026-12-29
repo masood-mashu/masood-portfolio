@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { X, Github, Globe, RotateCcw } from "lucide-react";
+import ProjectArt from "./ProjectArt";
 import { studies } from "../data/studies";
 export default function CaseStudy({ project, close }) {
   const ref = useRef(null);
@@ -8,12 +9,14 @@ export default function CaseStudy({ project, close }) {
   const current = detail.choices[step];
   useEffect(() => {
     const el = ref.current;
+    const opener = document.activeElement;
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     el.showModal();
     return () => {
       el.close();
       document.body.style.overflow = overflow;
+      opener?.focus({ preventScroll: true });
     };
   }, []);
   return (
@@ -33,7 +36,9 @@ export default function CaseStudy({ project, close }) {
           </button>
         </div>
         <div className="caseBody">
+          <ProjectArt number={project.number} />
           <h2 id="case-title">{detail.title}</h2>
+          <p>{detail.summary}</p>
           <p>{detail.problem}</p>
           <h3>How I built it</h3>
           <p>{detail.choice}</p>

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
-import { featuredProject, projects } from "../src/data/projects.js";
+import { featuredProject, projects, toolkit } from "../src/data/projects.js";
 
 test("the featured project and selected projects have unique, stable numbers", () => {
   const numbers = [featuredProject, ...projects].map(
@@ -48,4 +48,9 @@ test("each project lists unique technologies and the featured workflow has four 
   assert.ok(
     featuredProject.architecture.every(({ detail }) => detail.length > 0),
   );
+});
+
+test("toolkit groups have unique labels and non-empty entries", () => {
+  assert.equal(new Set(toolkit.map((group) => group.label)).size, toolkit.length);
+  for (const group of toolkit) assert.ok(group.items.length > 0, `${group.label} should list tools`);
 });

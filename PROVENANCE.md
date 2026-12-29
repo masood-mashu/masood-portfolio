@@ -8,14 +8,6 @@ The implementation summaries refer to the project READMEs for [OMIMIND](https://
 
 ## Design and assets
 
-The MM monogram, point cloud, social card and four project illustrations are original code for this portfolio. No reference screenshots, templates or third-party artwork were copied. Existing dependencies include React, Vite and Lucide React. See the package lock for versions. Lucide icons are provided under the ISC license with inherited MIT terms for Feather icons.
+The point cloud and four project illustrations are original code carried forward from the earlier portfolio. The interactive examples run locally. The sky redesign uses the owner’s portrait and a custom animated M. mark. Its measured styles and six cloud WebPs come from the [Sitepeel extraction of andikadevs.space](https://sitepeel.dev/design-md/andikadevs.space/). Third-party artwork remains the property of its creators.
 
-DM Sans Latin variable from @fontsource-variable/dm-sans 5.3.1 and IBM Plex Mono Latin regular from @fontsource/ibm-plex-mono 5.3.2 are self-hosted under the SIL Open Font License. License texts accompany the files.
-
-Design research included [Codrops](https://tympanus.net/codrops/) for the connection between a visual effect and its implementation, [Three.js](https://threejs.org/) for a separate examples path, [React Bits](https://reactbits.dev/) for interactive exploration, [Motion](https://motion.dev/) for its direct introduction and [Siteinspire](https://www.siteinspire.com/) for scannable project categories. The renderer needs no external 3D runtime.
-
-## Review
-
-The Chrome preview was inspected at phone, tablet and desktop widths. An early rendering exception was repaired. Subsequent checks prompted more title spacing, additional space above the mobile artwork and a shorter control row. The layout check found zero horizontal overflow at 320, 360, 390, 430, 768, 1024, 1440 and 1920 CSS pixels. An axe-core 4.14.1 scan at 390px with WCAG 2.0 and 2.1 A and AA tags returned 24 passing rules and zero violations on the main view. This is a limited automated check.
-
-The mobile menu, switching themes, pausing and changing the sculpture, all four project examples and Escape dismissal were exercised in the preview. No Lighthouse score, physical-device test or third-party demo uptime is claimed.
+The four font families are self-hosted. SIL Open Font Licence notices are included in public/fonts. Lucide icons use the ISC licence with inherited MIT terms for Feather icons.

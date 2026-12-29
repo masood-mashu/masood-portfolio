@@ -1,112 +1,30 @@
-@font-face {
-  font-family: DM;
-  src: url(/fonts/dm.woff2) format("woff2");
-  font-weight: 100 1000;
-  font-display: swap;
-}
-@font-face {
-  font-family: Plex;
-  src: url(/fonts/plex.woff2) format("woff2");
-  font-display: swap;
-}
-:root {
-  font:
-    16px/1.55 DM,
-    Arial,
-    sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  --bg: #f7f8fc;
-  --text: #0f1116;
-  --muted: #535967;
-  --line: #d7dae2;
-  --card: #edeff6;
-  --blue: #3059dc;
-  --highlight: #2852dc;
-  --status: #087c50;
-  --mono: Plex, monospace;
-  --header: 88px;
-  color-scheme: light;
-  scroll-behavior: smooth;
-  scroll-padding-top: var(--header);
-  -webkit-font-smoothing: antialiased;
-}
-:root.dark {
-  --bg: #08090b;
-  --text: #f5f6fa;
-  --muted: #a1a6b2;
-  --line: #24262e;
-  --card: #111318;
-  --blue: #426fff;
-  --highlight: #86a3ff;
-  --status: #56eaa8;
-  color-scheme: dark;
-}
-* {
-  box-sizing: border-box;
-}
-body,
-h1,
-h2,
-h3,
-p,
-ul,
-figure {
-  margin: 0;
-}
-a {
-  color: inherit;
-  text-decoration: none;
-}
-svg {
-  flex-shrink: 0;
-}
-button {
-  font: inherit;
-  border: 0;
-  color: inherit;
-  padding: 0;
-  background: none;
-  cursor: pointer;
-}
-a,
-button {
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    background 0.2s,
-    color 0.2s,
-    border-color 0.2s,
-    transform 0.2s;
-  touch-action: manipulation;
-}
-:focus-visible {
-  outline: 3px solid var(--highlight);
-  outline-offset: 4px;
-}
-::selection {
-  background: #426cff;
-  color: white;
-}
-.skip-link {
-  position: fixed;
-  top: -200px;
-  left: 10px;
-  background: var(--bg);
-  color: var(--text);
-  padding: 12px;
-  z-index: 50;
-}
-.skip-link:focus {
-  top: 10px;
-}
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    scroll-behavior: auto;
-  }
-  *,
-  *::after,
-  *::before {
-    animation: none !important;
-    transition: none !important;
-  }
+@import "./tokens.css";
+
+@font-face{font-family:"Bricolage Grotesque";font-weight:100 500;src:url("/fonts/Bricolage-Grotesque-100-500.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";font-weight:501 749;src:url("/fonts/Bricolage-Grotesque-501-749.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";font-weight:750 900;src:url("/fonts/Bricolage-Grotesque-750-900.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Space Grotesk";font-weight:300 700;src:url("/fonts/Space-Grotesk-300-700.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"JetBrains Mono";font-weight:400 700;src:url("/fonts/JetBrains-Mono-400.woff2") format("woff2");font-display:swap}
+@font-face{font-family:Caveat;font-weight:600;src:url("/fonts/Caveat-600.woff2") format("woff2");font-display:swap}
+
+*,:before,:after { box-sizing:border-box }
+html { scroll-behavior:smooth; color-scheme:light; font-family:var(--font-sans); -webkit-font-smoothing:antialiased }
+html.dark { color-scheme:dark }
+body { margin:0; background:var(--bg); color:var(--fg); line-height:1.6 }
+h1,h2,h3,p,ol,ul { margin:0 }
+ul,ol { list-style:none; padding:0 }
+h1,h2,h3 { font:800 var(--text-4xl)/.95 var(--font-display); letter-spacing:-.045em; text-wrap:balance }
+em { font-weight:300; font-style:normal }
+a,button { color:inherit; font:inherit; cursor:pointer; text-decoration:none; -webkit-tap-highlight-color:transparent }
+button { border:none; padding:0; background:none }
+svg { display:block; flex-shrink:0 }
+:focus-visible { outline:3px solid currentColor; outline-offset:4px }
+::selection { color:var(--ink); background:var(--sun) }
+.sr-only,.skip-link:not(:focus) { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; white-space:nowrap }
+.skip-link:focus { position:fixed; z-index:100; background:var(--bg); padding:18px }
+html:has(.paused) { scroll-behavior:auto }
+.paused *,.paused *::before,.paused *::after { animation:none!important; transition:none!important }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important }
+  .motion { display:none!important }
 }
