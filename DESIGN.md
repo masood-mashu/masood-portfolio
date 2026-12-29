@@ -18,3 +18,9 @@ I considered an expanded editorial field guide, a developer terminal and a galle
 ## Editing
 
 Project links, stack, evidence and OMIMIND architecture live in src/data/projects.js. Project narratives and sample choices live in src/data/studies.js. Keep the number keys in sync. Check both themes, narrow viewports, keyboard focus and a production build before changing the public site.
+
+## December 2026 refresh — Signal Field
+
+Sitepeel's public DESIGN.md generator measured [andikadevs.space](https://andikadevs.space/) on 29 December 2026. It identified oversized tightly tracked typography, warm paper surfaces, blue accents, pill-shaped controls, generous spacing and short easing. Those high-level principles inform this new, distinct design.
+
+The portfolio uses a deep indigo signal field instead of the reference's sky, clouds, mascot, or layout. The interactive original point-cloud renderer is retained, as are the existing self-hosted fonts, project illustrations, real project data, and contact/resume links. Our own copy, two-column project shelf, biography, journey, and proof grid organize the information around Masood's work. No reference artwork, code or exact page compositions were imported.

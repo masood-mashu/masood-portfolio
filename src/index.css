@@ -110,3 +110,26 @@ button {
     transition: none !important;
   }
 }
+
+/* Portfolio 2027 — warm paper and ultramarine signal field. */
+:root {
+  --bg: #f5f0e6;
+  --text: #161a2c;
+  --muted: #51566a;
+  --line: #d9d4c9;
+  --card: #eae4d8;
+  --blue: #364ca7;
+  --highlight: #344ca7;
+  --status: #167350;
+  --header: 96px;
+}
+:root.dark {
+  --bg: #121524;
+  --text: #fcf6e9;
+  --muted: #bbbdd1;
+  --line: #34394c;
+  --card: #1c2237;
+  --blue: #8da9ff;
+  --highlight: #b0c2ff;
+  --status: #81dab0;
+}

@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
-import { Github, Linkedin, Mail, MapPin, Layers } from "lucide-react";
+import { ArrowDownRight, Download, Github, Linkedin, MapPin } from "lucide-react";
 import Sculpture from "./Sculpture";
 
 const time = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Kolkata",
   hour: "2-digit",
   minute: "2-digit",
-  second: "2-digit",
   hourCycle: "h23",
 });
 function City() {
@@ -24,56 +23,32 @@ function City() {
 
 export default function Hero() {
   return (
-    <section id="top" className="wrap hero" aria-labelledby="name">
+    <section id="top" className="hero" aria-labelledby="name">
       <div className="intro">
-        <div className="available">
-          <i />
-          Open to internships & full-time roles
-        </div>
-        <h1 id="name">
-          Mohammed
-          <br />
-          Masood<span>.</span>
-        </h1>
-        <p>
-          I’m a <strong>full-stack developer</strong> in Bengaluru. I build AI
-          tools that help people search meetings, fix accessibility issues and
-          recover failed payments.
+        <p className="hero-identity">Mohammed Masood <span>·</span> Software &amp; AI</p>
+        <h1 id="name">Making AI<br /> actually <em>useful.</em></h1>
+        <p className="hero-summary">
+          I’m a full-stack developer and data science student building thoughtful software,
+          grounded AI systems, and tools that solve real problems.
         </p>
         <div className="actions">
           <a className="pill primary" href="#work">
-            <Layers size={18} />
-            View work
+            Explore my work <ArrowDownRight size={20} />
           </a>
-          <a
-            className="round"
-            aria-label="GitHub"
-            href="https://github.com/masood-mashu"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Github />
+          <a className="pill hero-resume" href="/Mohammed-Masood-Resume.pdf" target="_blank" rel="noopener noreferrer">
+            Résumé <Download size={17} />
           </a>
-          <a
-            className="round"
-            aria-label="LinkedIn"
-            href="https://www.linkedin.com/in/mohammed-masood-blr03"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Linkedin />
-          </a>
-          <a
-            className="round"
-            aria-label="Email Mohammed"
-            href="mailto:masoodmashu03@gmail.com"
-          >
-            <Mail />
-          </a>
+        </div>
+        <div className="hero-socials">
+          <a href="https://github.com/masood-mashu" target="_blank" rel="noreferrer"><Github size={18} /> GitHub</a>
+          <a href="https://www.linkedin.com/in/mohammed-masood-blr03" target="_blank" rel="noreferrer"><Linkedin size={18} /> LinkedIn</a>
         </div>
       </div>
       <Sculpture />
-      <City />
+      <div className="hero-meta">
+        <div className="available"><i /> Open to internships &amp; full-time roles</div>
+        <City />
+      </div>
     </section>
   );
 }

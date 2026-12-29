@@ -19,3 +19,7 @@ Design research included [Codrops](https://tympanus.net/codrops/) for the connec
 The Chrome preview was inspected at phone, tablet and desktop widths. An early rendering exception was repaired. Subsequent checks prompted more title spacing, additional space above the mobile artwork and a shorter control row. The layout check found zero horizontal overflow at 320, 360, 390, 430, 768, 1024, 1440 and 1920 CSS pixels. An axe-core 4.14.1 scan at 390px with WCAG 2.0 and 2.1 A and AA tags returned 24 passing rules and zero violations on the main view. This is a limited automated check.
 
 The mobile menu, switching themes, pausing and changing the sculpture, all four project examples and Escape dismissal were exercised in the preview. No Lighthouse score, physical-device test or third-party demo uptime is claimed.
+
+## December 2026 site refresh
+
+Sitepeel design research: the public generator measured the reference and produced an independent design-token report at https://sitepeel.dev/design-md/andikadevs.space/. A visual review established the reference's immersive editorial direction. This refresh interprets broad principles with an original indigo/cream visual system and the portfolio's existing self-authored point field; no reference assets or source code were transferred.

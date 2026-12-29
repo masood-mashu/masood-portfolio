@@ -11,7 +11,7 @@ function getSavedTheme() {
   } catch {
     // The theme remains usable when browser storage is disabled.
   }
-  return true;
+  return false;
 }
 
 export function ThemeProvider({ children }) {
@@ -20,7 +20,7 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", isDark ? "#08090b" : "#f7f8fc");
+      ?.setAttribute("content", isDark ? "#121524" : "#f5f0e6");
     document.documentElement.classList.toggle("dark", isDark);
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");

@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play, Rotate3D } from "lucide-react";
-import { useTheme } from "../context/ThemeContext";
 import { renderer, sample } from "./field";
 const names = ["Trefoil", "Infinity", "Ripple"];
 export default function Sculpture() {
   const canvas = useRef(null),
     drag = useRef(null),
     control = useRef({ x: 0, y: 0, paused: false });
-  const { isDark } = useTheme();
   const [index, select] = useState(0);
   const [paused, pause] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -21,7 +19,7 @@ export default function Sculpture() {
       model = control.current;
     const phone = el.clientWidth < 440;
     el.width = el.height = phone ? 572 : 850;
-    const paint = renderer(el, isDark);
+    const paint = renderer(el, true);
     const cloud = sample(index, phone ? 388 : 540, phone ? 72 : 90);
     let frame = 0,
       last = 0,
@@ -64,7 +62,7 @@ export default function Sculpture() {
       cancelAnimationFrame(frame);
       model.refresh = null;
     };
-  }, [index, isDark]);
+  }, [index]);
   function turn(dx, dy) {
     const o = control.current;
     o.y += dx;
@@ -81,6 +79,8 @@ export default function Sculpture() {
   return (
     <>
       <div className="art">
+        <div className="art-grid" aria-hidden="true" />
+        <div className="art-caption"><span>Interactive point field</span><span>Drag to explore ↗</span></div>
         <canvas
           ref={canvas}
           tabIndex={0}
