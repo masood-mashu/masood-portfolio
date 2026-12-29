@@ -1,75 +1,33 @@
-import { useEffect, useRef } from "react";
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { createElement } from "react";
+import { ArrowUpRight, Moon, Sun, Pause, Play, BriefcaseBusiness, UserRound, Blocks, Mail, Route } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 
 const links = [
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Toolkit", href: "#toolkit" },
-  { label: "Contact", href: "#contact" },
+  ["Work", "work", BriefcaseBusiness], ["About", "about", UserRound],
+  ["Process", "process", Route], ["Toolkit", "toolkit", Blocks], ["Contact", "contact", Mail],
 ];
 
-export default function Navbar({ menuOpen, setMenuOpen }) {
+export default function Navbar({ paused, onMotion }) {
   const { isDark, setIsDark } = useTheme();
-  const menuButtonRef = useRef(null);
-
-  useEffect(() => {
-    function onKeyDown(event) {
-      if (event.key === "Escape" && menuOpen) {
-        setMenuOpen(false);
-        menuButtonRef.current?.focus();
-      }
-    }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [menuOpen, setMenuOpen]);
-
-  function closeMenu() {
-    setMenuOpen(false);
-  }
-
+  const themeLabel = isDark ? "Switch to light theme" : "Switch to dark theme";
+  const motionLabel = paused ? "Enable motion" : "Pause motion";
   return (
     <header className="site-header">
-      <div className="nav-wrap">
-        <a className="wordmark" href="#top" onClick={closeMenu} aria-label="Mohammed Masood, home">
-          <span className="wordmark-mark" aria-hidden="true">M.</span>
-          <span>Mohammed Masood</span>
-        </a>
-
-        <nav className={`primary-nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation" id="site-navigation">
-          {links.map((link, index) => (
-            <a className="nav-link" href={link.href} key={link.href} onClick={closeMenu}>
-              <span className="nav-index">0{index + 1}</span>{link.label}
-            </a>
-          ))}
-          <a className="nav-resume" href="/Mohammed-Masood-Resume.pdf" target="_blank" rel="noopener noreferrer">
-            Resume <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
-        </nav>
-
-        <div className="nav-tools">
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={() => setIsDark(!isDark)}
-            aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
-            title={`Switch to ${isDark ? "light" : "dark"} theme`}
-            aria-pressed={isDark}
-          >
-            {isDark ? <Sun size={17} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
-          </button>
-          <button
-            type="button"
-            ref={menuButtonRef}
-            className="menu-toggle"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={menuOpen}
-            aria-controls="site-navigation"
-          >
-            {menuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
-          </button>
-        </div>
+      <a className="wordmark" href="#top" aria-label="Mohammed Masood, home">M<span>.</span></a>
+      <nav className="primary-nav" aria-label="Main navigation">
+        {links.map(([label, id, Icon]) => (
+          <a className="nav-link" href={"#" + id} key={id}>{createElement(Icon, {size:18, "aria-hidden":true})}{label}</a>
+        ))}
+        <a className="nav-cta" href="mailto:masoodmashu03@gmail.com">Let’s talk <ArrowUpRight size={15} /></a>
+      </nav>
+      <div className="nav-tools">
+        <a href="/Mohammed-Masood-Resume.pdf" target="_blank" rel="noreferrer">Resume <ArrowUpRight size={14}/></a>
+        <button className="motion" onClick={onMotion} aria-label={motionLabel} title={motionLabel} aria-pressed={paused}>
+          {paused ? <Play size={15}/> : <Pause size={15}/>}
+        </button>
+        <button onClick={() => setIsDark(!isDark)} aria-label={themeLabel} title={themeLabel} aria-pressed={isDark}>
+          {isDark ? <Moon size={18}/> : <Sun size={19} color="#ab5900" />}
+        </button>
       </div>
     </header>
   );

@@ -22,7 +22,7 @@ Project descriptions are based on the public source repositories. Counts and eve
 - Lucide icons
 - Node’s built-in test runner
 
-The site has no backend or required runtime secrets. Google Fonts are loaded with system fallbacks; the content, navigation, resume, and project links remain usable when font hosting is unavailable.
+The site has no backend or required runtime secrets. The four font families are self-hosted with system fallbacks. Their SIL Open Font Licences are included in public/fonts.
 
 ## Local development
 

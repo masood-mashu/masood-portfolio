@@ -1,0 +1,152 @@
+/* andikadevs.space | Sitepeel CSS export | 29 Dec 2026
+   Load the four font families separately. Asset URLs and build flags omitted. */
+:root {
+  --sky-50: #eef7ff;
+  --sky-100: #cdeeff;
+  --sky-200: #9fd3fa;
+  --sky-300: #71b7f4;
+  --sky-400: #5da3e3;
+  --sky-500: #3f8fd6;
+  --sky-600: #5788b3;
+  --sky-700: #1f3b6d;
+  --sky-800: #111c36;
+  --sky-900: #031835;
+  --white: #fff;
+  --cream: #fff9f1;
+  --cream-2: #f6efe2;
+  --sand: #eee8d2;
+  --ink: #060606;
+  --ink-2: #1a1a1a;
+  --night: #0a0a0f;
+  --sun: #ffda3f;
+  --coral: #fc9073;
+  --bg: var(--cream);
+  --bg-raised: var(--white);
+  --bg-sunken: var(--cream-2);
+  --bg-inverse: var(--ink);
+  --fg: var(--ink);
+  --fg-muted: #0606069e;
+  --fg-subtle: #0606066b;
+  --fg-inverse: var(--cream);
+  --border: #0606061f;
+  --border-strong: #060606d9;
+  --brand: var(--sky-500);
+  --brand-fg: var(--white);
+  --hero-from: #3d8fdb;
+  --hero-mid: #3176b9;
+  --hero-to: #2f6aa4;
+  --brand-strong: #2b6cb0;
+  --glass-bg: #ffffff38;
+  --glass-border: #ffffff8c;
+  --focus: var(--ink);
+  --line: #ffffffb3;
+  --hairline: 1.5px;
+  --font-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", "Segoe Print", cursive;
+  --text-xs: .75rem;
+  --text-sm: .875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  --text-3xl: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
+  --text-4xl: clamp(2.6rem, 1.4rem + 5vw, 5.5rem);
+  --text-5xl: clamp(3.2rem, 1.2rem + 8vw, 8.5rem);
+  --leading-tight: .95;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+  --tracking-tight: -.035em;
+  --tracking-label: .14em;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 144px;
+  --gutter: clamp(16px, 4vw, 60px);
+  --container: 1320px;
+  --section-y: clamp(72px, 10vw, 160px);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px #111c3614;
+  --shadow-md: 0 10px 30px -12px #111c3647;
+  --shadow-lg: 0 30px 60px -24px #111c3666;
+  --shadow-brand: 0 6px 16px -6px #1e3a5f73;
+  --shadow-glass: inset 0 4px 6px #ffffff40;
+  --glow: 0 0 24px #ffffff8c;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ease-bounce: cubic-bezier(.3, 1.25, .4, 1);
+  --ease-std: cubic-bezier(.4, 0, .2, 1);
+  --dur-fast: .18s;
+  --dur-base: .32s;
+  --dur-slow: .6s;
+  --dur-reveal: .9s;
+  --hover-scale: 1.03;
+  --press-scale: .97;
+  --horizon: #9fd0f5;
+  --sea-back: #69b4e6;
+  --sea-mid: #3f93d4;
+  --sea-top: #2a7bc0;
+  --sea-deep: #0b2b57;
+  --sea-floor: #061a3a;
+  --glint: #fff;
+  --tejo-face: var(--sky-400);
+  --haze: #f4f8ff;
+  --dawn: clamp(460px, 56vw, 980px);
+  --meet: .82;
+  --spring: linear(0, .22 7%, .66 16%, .97 25%, 1.09 33%, 1.1 38%, 1.03 50%, .985 62%, .995 76%, 1);
+}
+:root.dark {
+  --bg: #0b1733;
+  --bg-raised: #142346;
+  --bg-sunken: #0e1b3a;
+  --bg-inverse: var(--cream);
+  --fg: var(--cream);
+  --fg-muted: #fff9f1ad;
+  --fg-subtle: #fff9f173;
+  --fg-inverse: var(--ink);
+  --border: #fff9f11f;
+  --border-strong: #fff9f1d9;
+  --brand: var(--sky-400);
+  --hero-from: #1c3868;
+  --hero-mid: #13264b;
+  --hero-to: #0b1733;
+  --glass-bg: #ffffff14;
+  --glass-border: #ffffff38;
+  --focus: var(--cream);
+  --horizon: #2c4d86;
+  --sea-back: #1f4278;
+  --sea-mid: #183566;
+  --sea-top: #112a55;
+  --sea-deep: #081a3a;
+  --sea-floor: #040c1f;
+  --glint: #e3ecff;
+  --tejo-face: #1c3868;
+  --haze: #3c4d80;
+}
+@media (prefers-reduced-motion: reduce) {
+:root {
+  --dur-fast: 1ms;
+  --dur-base: 1ms;
+  --dur-slow: 1ms;
+  --dur-reveal: 1ms;
+  --hover-scale: 1;
+  --press-scale: 1;
+}
+}
+@media (max-width: 760px) {
+:root {
+  --meet: 1;
+}
+}
+

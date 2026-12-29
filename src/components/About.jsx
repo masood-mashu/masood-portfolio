@@ -2,7 +2,7 @@ import { ArrowUpRight, GraduationCap, MapPin } from "lucide-react";
 
 export default function About() {
   return (
-    <section className="about-section section-wrap" id="about" aria-labelledby="about-title">
+    <section className="about-section section-wrap" id="bio" aria-labelledby="about-title">
       <div className="about-grid">
         <div className="about-heading-block">
           <p className="eyebrow section-kicker"><span className="eyebrow-mark" aria-hidden="true" /> A little context</p>

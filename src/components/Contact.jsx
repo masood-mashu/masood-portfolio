@@ -1,3 +1,4 @@
+import { Clouds } from "./Sky";
 import { createElement } from "react";
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 
@@ -9,8 +10,8 @@ const contactLinks = [
 
 export default function Contact() {
   return (
-    <section className="contact-section section-wrap" id="contact" aria-labelledby="contact-title">
-      <div className="contact-inner">
+    <section className="contact-section sky" id="contact" aria-labelledby="contact-title">
+      <div className="contact-inner section-wrap">
         <div className="contact-copy">
           <p className="eyebrow section-kicker"><span className="eyebrow-mark" aria-hidden="true" /> Get in touch</p>
           <h2 className="contact-title" id="contact-title">Have a good<br />problem in <em>mind?</em></h2>
@@ -34,6 +35,7 @@ export default function Contact() {
           </a>
         </div>
       </div>
+      <Clouds />
     </section>
   );
 }
