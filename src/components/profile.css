@@ -15,7 +15,6 @@
 .sculpture canvas { display:block; margin:auto; aspect-ratio:1; width:min(100%,420px); height:auto; cursor:grab; touch-action:pan-y pinch-zoom }
 .sculpture canvas:active { cursor:grabbing }
 .controls { justify-content:center; font-size:14px }
-.controls button,.work dialog .round,.example .label button { display:grid; place-items:center; padding:0; width:42px }
 .controls button:disabled { opacity:.5; cursor:default }
 .controls .shape { min-width:64px }
 .history { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; margin:12px 0 64px }
@@ -27,7 +26,6 @@
   .sculpture { order:2; margin-bottom:38px }
   .sculpture canvas { width:min(80vw,320px) }
   .drag { width:100%; justify-content:center }
-  .history h3 { margin-top:12px }
 }
 
 .honours { display:grid; align-items:center; gap:32px; grid-template-columns:1fr 1fr; padding:38px 0; border-top:1px solid var(--border) }

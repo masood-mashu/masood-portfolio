@@ -19,6 +19,7 @@ export function useCaseStudy() {
   const [open, select] = useState(() => projectAt(location.pathname));
   const [index, setIndex] = useState(() => Math.max(0, projects.indexOf(open)));
   const trigger = useRef(null);
+  const wasOpen = useRef(false);
   useEffect(() => {
     function sync() {
       const item = projectAt(location.pathname);
@@ -30,6 +31,12 @@ export function useCaseStudy() {
   }, []);
   useEffect(() => {
     reflectPage(open);
+    const restore = !open && wasOpen.current;
+    wasOpen.current = Boolean(open);
+    if (!restore) return;
+    // Allow the browser to restore the previous fragment before moving focus.
+    const frame = requestAnimationFrame(() => trigger.current?.focus());
+    return () => cancelAnimationFrame(frame);
   }, [open]);
   function show(e) {
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

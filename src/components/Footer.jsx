@@ -36,8 +36,8 @@ export default function Footer() {
         ))}
       </div>
       <div className="section-wrap">
-        <a className="footer-mark" href="#top" aria-label="Masood, back to top">
-          <Mark /><span>asood</span>
+        <a className="footer-mark" href="#top">
+          <Mark /><span><i className="sr-only">M</i>asood<i className="sr-only">, back to top</i></span>
         </a>
         <div className="footer-row">
           <div>

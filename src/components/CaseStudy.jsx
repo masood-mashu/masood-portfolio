@@ -19,7 +19,7 @@ export default function CaseStudy({ project, close, trigger }) {
     return () => {
       el.close();
       document.body.style.overflow = overflow;
-      opener?.focus({ preventScroll: true });
+
     };
   }, [trigger]);
   return (

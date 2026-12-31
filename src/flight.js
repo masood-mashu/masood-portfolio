@@ -7,7 +7,7 @@ export function flightElements(shell) {
   const find = selector => shell.querySelector(selector);
   const header = find(".site-header");
   const links = [...shell.querySelectorAll(".primary-nav .nav-link")];
-  const sections = links.map(link => find("#" + CSS.escape(link.hash.slice(1))));
+  const sections = links.map(link => link.hash?.length > 1 ? find("#" + CSS.escape(link.hash.slice(1))) : null);
   const scenes = ["flight", "portrait", "paint", "journey"].map(name => {
     const node = find('[data-scene="' + name + '"]');
     return { node, pin: node?.firstElementChild, name };
