@@ -87,8 +87,8 @@ a:hover svg.lucide-arrow-up-right { transform:translate(2px,-2px) }
 .hero-mark:hover .mascot { scale:1.05; transition:scale .32s var(--ease-spring) }
 .flight-trail { display:none }
 @media (prefers-reduced-motion:no-preference) and (min-height:560px) {
-  .site-shell:not(.paused) .flight-trail { position:fixed; display:block; inset:0; pointer-events:none; z-index:12; overflow:clip; animation:header-in .45s .8s both }
-  .site-shell.flight-started:not(.paused) .flight-trail { animation:none }
+  .site-shell.motion-ready .flight-trail { position:fixed; display:block; inset:0; pointer-events:none; z-index:12; overflow:clip; animation:header-in .45s .8s both }
+  .site-shell.motion-ready.flight-started .flight-trail { animation:none }
   .flight-trail .plane,.flight-trail i { position:absolute; top:0; left:0; will-change:transform }
   .flight-trail .plane { width:clamp(31px,3.7vw,54px); filter:drop-shadow(0 3px 3px #11335952) }
   .flight-trail i { width:3px; height:3px; border-radius:50%; background:white; box-shadow:0 1px 2px #15427888; opacity:0 }
@@ -288,7 +288,7 @@ a:hover svg.lucide-arrow-up-right { transform:translate(2px,-2px) }
 @keyframes sea-float { 0%,100% { transform:translateY(0) rotate(-1deg) } 50% { transform:translateY(-12px) rotate(1deg) } }
 @keyframes rays { to { transform:translateX(-5%) skewX(-8deg) } }
 @media (prefers-reduced-motion:no-preference) and (min-height:560px) {
-  .site-shell:not(.paused) {
+  .site-shell.motion-ready {
     .flight { height:210svh; position:relative; z-index:1; margin-bottom:-100svh; pointer-events:none }
     .flight::before { content:""; position:absolute; top:0; width:100%; height:110svh; background:var(--hero-from) }
     .hero { background:transparent }
@@ -341,7 +341,7 @@ a:hover svg.lucide-arrow-up-right { transform:translate(2px,-2px) }
   }
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .site-shell:not(.paused) .system-map:hover { scale:1.025 }
+  .site-shell.motion-ready .system-map:hover { scale:1.025 }
 }
 @media (max-width:1120px) {
   .nav-link { padding-inline:9px; font-size:13px }
@@ -368,14 +368,14 @@ a:hover svg.lucide-arrow-up-right { transform:translate(2px,-2px) }
   .portrait h2 { flex-direction:column; font-size:min(15.6vw,11svh); top:max(10svh,78px); gap:0; padding-inline:5vw }
   .portrait .subject { height:min(69svh,160vw); max-width:none; bottom:0 }
   .portrait h2 em { align-self:flex-end }
-  .portrait p,.site-shell:not(.paused) .portrait p { inset:max(12svh,80px) 5% auto; max-width:16em; color:white; font-size:clamp(26px,5.9vw,44px); text-shadow:0 2px 14px #031835 }
-  .site-shell:not(.paused) .portrait h2 { opacity:calc(1 - var(--shift,0)) }
-  .site-shell:not(.paused) .portrait .subject { transform:scale(calc(1 + var(--shift,0) * .045)) }
+  .portrait p,.site-shell.motion-ready .portrait p { inset:max(12svh,80px) 5% auto; max-width:16em; color:white; font-size:clamp(26px,5.9vw,44px); text-shadow:0 2px 14px #031835 }
+  .site-shell.motion-ready .portrait h2 { opacity:calc(1 - var(--shift,0)) }
+  .site-shell.motion-ready .portrait .subject { transform:scale(calc(1 + var(--shift,0) * .045)) }
   .paused .portrait p { inset:auto 7% 17%; background:#03183596; padding:12px; border-radius:16px }
-  @media (prefers-reduced-motion:reduce), (max-height:559px) { .site-shell:not(.paused) .portrait p { inset:auto 7% 17%; background:#03183596; padding:12px; border-radius:16px } }
+  @media (prefers-reduced-motion:reduce), (max-height:559px) { .site-shell.motion-ready .portrait p { inset:auto 7% 17%; background:#03183596; padding:12px; border-radius:16px } }
   .portrait .clouds { z-index:-1 }
-  .site-shell:not(.paused) .portrait .clouds>div { translate:calc(var(--out) * (1 - var(--part)) * 20vw) calc(-18svh - 34svh * var(--part)) }
-  .site-shell:not(.paused) .portrait .clouds { overflow:visible }
+  .site-shell.motion-ready .portrait .clouds>div { translate:calc(var(--out) * (1 - var(--part)) * 20vw) calc(-18svh - 34svh * var(--part)) }
+  .site-shell.motion-ready .portrait .clouds { overflow:visible }
   .clouds>div { width:calc(var(--w) * 1.7); left:calc(var(--x) * 1.4 - 28%) }
   .clouds>div:nth-child(3) { --x:-16% }
   .clouds>div:nth-child(7) { --x:6% }
@@ -426,20 +426,20 @@ a:hover svg.lucide-arrow-up-right { transform:translate(2px,-2px) }
   .hero .clouds>div:nth-child(6) { width:70%; left:29%; --y:59% }
   .hero .clouds>div:nth-child(7) { width:68%; left:11%; --y:100% }
   @media (prefers-reduced-motion:no-preference) and (min-height:560px) {
-    .site-shell:not(.paused) .hero .clouds>div { --lift:272; transform:translateY(calc(var(--y) - var(--p,0) * var(--lift) * .68svh)) scale(calc(1 + var(--p,0) * .22)) }
-    .site-shell:not(.paused) .hero .clouds>div:nth-child(odd) { --lift:302 }
-    .site-shell:not(.paused) .hero .clouds>div:nth-child(6) { --lift:206 }
-    .site-shell:not(.paused) .hero .clouds>div:nth-child(1) { --lift:167 }
-    .site-shell:not(.paused) .flight { margin-bottom:-110svh }
-    .site-shell:not(.paused) .flight::before { height:100svh }
-    .site-shell:not(.paused) .identity { height:330svh }
-    .site-shell:not(.paused) .portrait h2 { top:max(13.6svh,78px) }
-    .site-shell:not(.paused) .portrait h2 em { font-size:1.24em }
-    .site-shell:not(.paused) .portrait .subject {
+    .site-shell.motion-ready .hero .clouds>div { --lift:272; transform:translateY(calc(var(--y) - var(--p,0) * var(--lift) * .68svh)) scale(calc(1 + var(--p,0) * .22)) }
+    .site-shell.motion-ready .hero .clouds>div:nth-child(odd) { --lift:302 }
+    .site-shell.motion-ready .hero .clouds>div:nth-child(6) { --lift:206 }
+    .site-shell.motion-ready .hero .clouds>div:nth-child(1) { --lift:167 }
+    .site-shell.motion-ready .flight { margin-bottom:-110svh }
+    .site-shell.motion-ready .flight::before { height:100svh }
+    .site-shell.motion-ready .identity { height:330svh }
+    .site-shell.motion-ready .portrait h2 { top:max(13.6svh,78px) }
+    .site-shell.motion-ready .portrait h2 em { font-size:1.24em }
+    .site-shell.motion-ready .portrait .subject {
       transform:translateY(calc(28svh * (1 - min(1,var(--p,0) * 6)))) scale(calc(1 + var(--shift,0) * .045));
     }
-    .site-shell:not(.paused) .portrait p { top:13.6svh }
-    .site-shell:not(.paused) .portrait-depth { display:block; z-index:1; opacity:clamp(0,1 - var(--shift,0) * 2,1) }
+    .site-shell.motion-ready .portrait p { top:13.6svh }
+    .site-shell.motion-ready .portrait-depth { display:block; z-index:1; opacity:clamp(0,1 - var(--shift,0) * 2,1) }
     .portrait-depth img,.portrait-depth img+img { opacity:1; top:auto; width:87%; bottom:0; left:-43%; transform:translateY(calc(var(--part,0) * -22svh)) }
     .portrait-depth img+img { left:70%; bottom:-12% }
     .dark .portrait-depth img { filter:brightness(.42) }
@@ -449,7 +449,7 @@ a:hover svg.lucide-arrow-up-right { transform:translate(2px,-2px) }
   .hero-grid { grid-template-columns:1fr; padding-left:clamp(42px,14.87vw,90px); top:4.4px }
   .hero-copy .eyebrow { font-size:clamp(10px,2.75vw,13px); margin:0 0 16px }
   @media (prefers-reduced-motion:no-preference) and (min-height:700px) and (max-aspect-ratio:3/5) {
-    .site-shell:not(.paused) .hero-copy .eyebrow {
+    .site-shell.motion-ready .hero-copy .eyebrow {
       position:relative; height:1.4em;
       > :not(.flight-greeting) { display:none }
       .flight-greeting {
@@ -491,10 +491,10 @@ a:hover svg.lucide-arrow-up-right { transform:translate(2px,-2px) }
     .map-bar { padding:9px 12px }
   }
   .switcher { justify-content:center }
-  .site-shell:not(.paused) .journey .route { top:21%; height:9% }
-  .site-shell:not(.paused) .stops { bottom:calc(90px + env(safe-area-inset-bottom,0px)) }
-  .site-shell:not(.paused) .stops button { font-size:11px; padding:0 7px }
-  .site-shell:not(.paused) .stops [aria-current]:before { width:16px }
+  .site-shell.motion-ready .journey .route { top:21%; height:9% }
+  .site-shell.motion-ready .stops { bottom:calc(90px + env(safe-area-inset-bottom,0px)) }
+  .site-shell.motion-ready .stops button { font-size:11px; padding:0 7px }
+  .site-shell.motion-ready .stops [aria-current]:before { width:16px }
   .journey li { flex-direction:column; gap:26px; text-align:center }
   .journey .eyebrow { justify-content:center }
   .journey h2 { font-size:clamp(36px,9vw,58px) }
@@ -502,11 +502,11 @@ a:hover svg.lucide-arrow-up-right { transform:translate(2px,-2px) }
   .journey li p { font-size:16px }
   .paper-note { padding:16px 20px; width:min(270px,76vw) }
   .paper-note svg { margin:0 auto 10px; width:36px; height:36px }
-  .site-shell:not(.paused) .journey-pin { padding-block:100px 90px }
+  .site-shell.motion-ready .journey-pin { padding-block:100px 90px }
   @media (max-height:700px) {
-    .site-shell:not(.paused) .journey .route { top:15% }
-    .site-shell:not(.paused) .journey li { gap:10px }
-    .site-shell:not(.paused) .journey h2 { font-size:29px }
+    .site-shell.motion-ready .journey .route { top:15% }
+    .site-shell.motion-ready .journey li { gap:10px }
+    .site-shell.motion-ready .journey h2 { font-size:29px }
     .paper-note svg { display:none }
   }
   .toolkit-table { grid-template-columns:1fr; margin-top:32px }

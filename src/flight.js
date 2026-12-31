@@ -1,89 +1,58 @@
-// All stops are measured in page pixels. Native scrolling stays in charge of the page.
-const clamp = x => Math.max(0, Math.min(1, x));
-const smooth = x => x * x * (3 - 2 * x);
+import { clamp, smooth, createRoute } from "./route.js";
 
-function measureRoute(sections, journey, mark) {
-  const width = document.documentElement.clientWidth;
-  const height = journey.pin.offsetHeight;
-  const phone = width <= 760;
-  const [home, about, work, process, toolkit, contact] = sections;
-  const end = document.documentElement.scrollHeight - window.innerHeight;
-  const arc = journey.node.querySelector(".route");
-  const arcTop = arc.offsetTop;
-  const arcHeight = arc.offsetHeight;
-  const arcEnd = process + journey.travel;
-  const footerY = mark.parentElement.getBoundingClientRect().top + scrollY - end;
-  const stop = (scroll, x, y) => [scroll, x * width, y * height];
-  const entry = [
-    stop(home, phone ? .70 : .94, phone ? .14 : .44),
-    ...(phone ? [stop(about * .095, .95, .155), stop(about * .165, .95, .345)] : []),
-    stop(about * .21, .75, phone ? .38 : .7),
-    stop(about * .48, phone ? .22 : .37, .52),
-    stop(about * .8, phone ? .87 : .13, .29),
-    stop(about, .93, .3),
-    stop(about + height * .7, .92, .62),
-    stop(about + height * 1.4, phone ? .89 : .45, .31),
-    stop(about + height * 2.15, .09, .4),
-    stop((about + height * 2.15 + work) / 2, .06, .68),
-    stop(work - height * .65, .92, .48),
-    stop(work, phone ? .94 : .7, .31),
-    stop(work + (process - work) * .48, phone ? .93 : .46, .68),
-    [process, .05 * width, arcTop + arcHeight * .7885],
-  ];
-  const exit = [
-    [arcEnd, .95 * width, arcTop + arcHeight * .7885],
-    stop(toolkit, .86, .26),
-    stop((toolkit + contact) / 2, .94, .57),
-    stop(contact, .08, .35),
-    stop((contact + end) / 2, .12, .63),
-    [end, width * .56, footerY - (phone ? 20 : 34)],
-  ];
-
-  // A cubic spline keeps the tangent continuous across the free-flight stops.
-  function spline(points, y) {
-    let i = 1;
-    while (i < points.length - 1 && points[i][0] < y) i++;
-    const a = points[i - 2] || points[0], b = points[i - 1], c = points[i], d = points[i + 1] || c;
-    const t = clamp((y - b[0]) / Math.max(1, c[0] - b[0]));
-    return [1, 2].map(k => b[k] + .5 * t * (c[k] - a[k] + t * (
-      2*a[k] - 5*b[k] + 4*c[k] - d[k] + t * (3*b[k] - a[k] - 3*c[k] + d[k])
-    )));
-  }
-
-  return y => {
-    let xy;
-    if (y < process) xy = spline(entry, y);
-    else if (y > arcEnd) xy = spline(exit, y);
-    else {
-      // Same quadratic as the SVG. Include the unpinned approach and departure.
-      const x = .05 + .9 * (y - process) / journey.travel;
-      xy = [x * width, arcTop + arcHeight * (.95 - 3.4 * x * (1 - x))];
-    }
-    return [Math.min(width - 22, Math.max(22, xy[0])), xy[1]];
+// Only the navigation and four documented scene pins participate in motion.
+// Missing hooks must leave the base layout usable, including contact and work.
+export function flightElements(shell) {
+  if (!shell) return null;
+  const find = selector => shell.querySelector(selector);
+  const header = find(".site-header");
+  const links = [...shell.querySelectorAll(".primary-nav .nav-link")];
+  const sections = links.map(link => find("#" + CSS.escape(link.hash.slice(1))));
+  const scenes = ["flight", "portrait", "paint", "journey"].map(name => {
+    const node = find('[data-scene="' + name + '"]');
+    return { node, pin: node?.firstElementChild, name };
+  });
+  const journey = scenes.find(scene => scene.name === "journey");
+  const elements = {
+    header, contact: find(".contact-details"), plane: find(".flight-trail .plane"),
+    mark: find(".footer-mark"), mascot: find(".hero-mark"), logo: find(".wordmark"),
+    arc: journey.node?.querySelector(".route"),
   };
+  const stops = [...shell.querySelectorAll(".stops button")];
+  const trail = [...shell.querySelectorAll(".flight-trail i")];
+  if (!Object.values(elements).every(Boolean) || !scenes.every(s => s.pin) ||
+      !sections.every(Boolean) || stops.length < 2 ||
+      !["top","about","work","process","toolkit","contact"].every(id => sections.some(s => s.id === id))) return null;
+  return { ...elements, links, sections, scenes, journey, stops, trail };
 }
 
 export function trackFlight(shell, paused) {
-  const header = shell.querySelector("header");
-  const links = [...header.querySelectorAll(".nav-link")];
-  const sections = links.map(link => document.querySelector(link.hash));
-  const contact = shell.querySelector(".contact-details");
-  const plane = shell.querySelector(".plane");
-  const mark = shell.querySelector(".footer-mark");
-  const mascot = shell.querySelector(".hero-mark");
-  const logo = header.querySelector(".wordmark");
-  const trail = [...shell.querySelectorAll(".flight-trail i")];
-  const stops = [...shell.querySelectorAll(".stops button")];
-  const scenes = [...shell.querySelectorAll("[data-scene]")].map(node => ({
-    node, pin: node.firstElementChild, name: node.dataset.scene,
-  }));
-  const journey = scenes.find(scene => scene.name === "journey");
-  const media = matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 560px)");
+  if (typeof ResizeObserver === "undefined") return;
+  const parts = flightElements(shell);
+  if (!parts) return;
+  const { header, contact, plane, mark, mascot, logo, arc, links, sections, scenes, journey, stops, trail } = parts;
+  const media = matchMedia("(min-height: 560px)");
+  const remove = (el, ...properties) => properties.forEach(name => el.style.removeProperty(name));
+  function resetMotion() {
+    shell.classList.remove("motion-ready", "flight-started");
+    header.classList.remove("docked");
+    currentStop?.removeAttribute("aria-current");
+    currentStop = null;
+    for (const scene of scenes) remove(scene.node, "--p", "--travel");
+    remove(mascot, "--dock-x", "--dock-y", "--dock-scale", "--dock");
+    remove(plane, "transform");
+    trail.forEach(dot => remove(dot, "opacity", "transform"));
+    started = false;
+    lastTime = angle = route = null;
+    position = window.scrollY;
+  }
   let frame, lastTime, route, offsets, contactTop, active, currentStop, angle;
-  let dirty = true, phone, started = false;
+  let failed = false, dirty = true, phone, started = false;
   let position = window.scrollY;
 
   function measure() {
+    const enabled = media.matches && !paused && !failed;
+    shell.classList.toggle("motion-ready", enabled);
     phone = matchMedia("(max-width: 760px)").matches;
     const top = node => node.getBoundingClientRect().top + window.scrollY;
     offsets = sections.map(top);
@@ -93,9 +62,21 @@ export function trackFlight(shell, paused) {
       scene.travel = Math.max(1, scene.node.offsetHeight - scene.pin.offsetHeight);
       scene.progress = null;
     }
-    if (media.matches && !paused) {
-      route = measureRoute(offsets, journey, mark);
+    if (enabled) {
+      const end = document.documentElement.scrollHeight - innerHeight;
+      route = createRoute({
+        sections: Object.fromEntries(sections.map((node, i) => [node.id, offsets[i]])),
+        width: document.documentElement.clientWidth, height: journey.pin.offsetHeight,
+        arcTop: arc.offsetTop, arcHeight: arc.offsetHeight, travel: journey.travel,
+        end, footerY: top(mark.parentElement) - end,
+      });
       const grid = mascot.offsetParent;
+      if (!route || !grid || !mascot.offsetWidth) {
+        failed = true;
+        resetMotion();
+        dirty = false;
+        return;
+      }
       const corner = logo.getBoundingClientRect();
       const x = grid.offsetLeft + mascot.offsetLeft + mascot.offsetWidth / 2;
       const y = grid.offsetTop + mascot.offsetTop + mascot.offsetHeight / 2;
@@ -130,7 +111,11 @@ export function trackFlight(shell, paused) {
     frame = 0;
     if (dirty) measure();
     const y = Math.max(0, window.scrollY);
-    const index = offsets.findLastIndex(top => top <= y + innerHeight * .38);
+    // Visual section order is independent of keyboard/navigation order.
+    let index = -1;
+    offsets.forEach((top, i) => {
+      if (top <= y + innerHeight * .38 && (index < 0 || offsets[index] < top)) index = i;
+    });
     if (active !== links[index]) {
       active?.removeAttribute("aria-current");
       active = links[index];
@@ -138,11 +123,12 @@ export function trackFlight(shell, paused) {
     }
     header.classList.toggle("scrolled", y > 56);
     header.classList.toggle("at-footer", contactTop - y < 92);
+    if (!route) return;
     if (!started && y > 0) {
       started = true;
       shell.classList.add("flight-started");
     }
-    if (paused || !media.matches) return;
+
 
     // Time-based damping gives the same settling time on 60 and 120 Hz screens.
     const dt = Math.min(34, now - (lastTime ?? now - 16));
@@ -183,23 +169,34 @@ export function trackFlight(shell, paused) {
   function invalidate() { dirty = true; schedule(); }
   function visibility() {
     shell.classList.toggle("hidden-tab", document.hidden);
-    if (!document.hidden) invalidate();
+    if (document.hidden) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    } else invalidate();
+  }
+  function resize() { failed = false; invalidate(); }
+  function breakpoint() {
+    resetMotion();
+    invalidate();
   }
   const observer = new ResizeObserver(invalidate);
   [shell, ...sections, ...scenes.map(s => s.node), contact].forEach(el => observer.observe(el));
   window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", invalidate);
-  media.addEventListener("change", invalidate);
+  window.addEventListener("resize", resize);
+  media.addEventListener("change", breakpoint);
   document.addEventListener("visibilitychange", visibility);
-  visibility();
+  if (document.hidden) visibility();
+  else draw(performance.now());
   return () => {
     cancelAnimationFrame(frame);
     observer.disconnect();
+    resetMotion();
+    header.classList.remove("scrolled", "at-footer");
+    shell.classList.remove("hidden-tab");
     active?.removeAttribute("aria-current");
-    currentStop?.removeAttribute("aria-current");
     window.removeEventListener("scroll", schedule);
-    window.removeEventListener("resize", invalidate);
-    media.removeEventListener("change", invalidate);
+    window.removeEventListener("resize", resize);
+    media.removeEventListener("change", breakpoint);
     document.removeEventListener("visibilitychange", visibility);
   };
 }

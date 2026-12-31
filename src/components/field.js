@@ -109,3 +109,14 @@ export function renderer(canvas, dark) {
     context.putImageData(image, 0, 0);
   };
 }
+
+// 32-pixel buckets avoid repeated allocations during small resizes. The
+// backing store and sample density scale together, including on high-DPI phones.
+export function canvasQuality(width, dpr = 1, constrained = false) {
+  const scale = Math.min(2, Math.max(1.35, dpr));
+  const target = Math.ceil(width * scale / 32) * 32;
+  const size = Math.max(320, Math.min(constrained ? 416 : 800, target));
+  const rows = Math.round(size * .675);
+  const cols = Math.round(size * .12);
+  return { size, rows, cols };
+}
