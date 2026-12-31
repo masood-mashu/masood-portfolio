@@ -28,8 +28,8 @@ export function Identity() {
           </svg>
           <p>I build interfaces for <em>complex systems.</em></p>
           <div className="portrait-depth" aria-hidden="true">
-            <img src="/sky/sky-cloud-c-700.webp" alt="" />
-            <img src="/sky/sky-cloud-a-700.webp" alt="" />
+            <img src="/sky/c.webp" alt="" />
+            <img src="/sky/a.webp" alt="" />
           </div>
           <Clouds />
         </div>

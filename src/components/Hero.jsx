@@ -31,7 +31,7 @@ export default function Hero() {
           <p className="hero-side">Full-stack &nbsp; / &nbsp; AI &nbsp; / &nbsp; Data</p>
         </div>
         <div className="high-clouds" aria-hidden="true">
-          {["f","a","d"].map(id => <img key={id} src={`/sky/sky-cloud-${id}-700.webp`} alt="" />)}
+          {["f","a","d"].map(id => <img key={id} src={`/sky/${id}.webp`} alt="" />)}
         </div>
         <Clouds />
         <a className="go-down" href="#about" aria-label="Scroll to about"><ArrowDown size={18}/></a>

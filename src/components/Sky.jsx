@@ -2,7 +2,7 @@ export function Clouds({ className = "" }) {
   return (
     <div className={"clouds " + className} aria-hidden="true">
       {["c","e","a","f","b","d","e"].map((id, i) => (
-        <div key={i}><img src={"/sky/sky-cloud-" + id + "-700.webp"} alt="" draggable="false" /></div>
+        <div key={i}><img src={"/sky/" + id + ".webp"} alt="" draggable="false" /></div>
       ))}
     </div>
   );
