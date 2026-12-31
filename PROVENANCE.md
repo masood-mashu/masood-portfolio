@@ -1,13 +1,30 @@
-# Portfolio sources and review notes
+# Sources and rights
 
-## Content
+V2 started from [0b8cdf6](https://github.com/masood-mashu/masood-portfolio/tree/0b8cdf638a1d9355f3aae8abcb6159492050f693). The owner supplied the existing portfolio, portrait, résumé and personal details. The branch contains an updated copy of that résumé and a new share card. No organizer correspondence or private report is included.
 
-Base revision c09bb35499185be380e9ec7e6dcb1e1a495657b2 in masood-mashu/masood-portfolio. The public résumé supplied education, internship and competition details. The existing contact links, demo targets and PDF are retained.
+## Visual material
 
-The implementation summaries refer to the project READMEs for [OMIMIND](https://github.com/masood-mashu/omimind-2.0), [Project Rainfall](https://github.com/masood-mashu/datathon-2026), [A11yFix](https://github.com/masood-mashu/a11yfix) and [RazP](https://github.com/masood-mashu/RazP). The test counts on project pages describe those projects' documented results. The examples use invented inputs for illustration and contain no user transcripts, police records or payment records. Availability includes internships and full-time roles.
+[Andika's portfolio](https://andikadevs.space/) inspired the sky and editorial direction of the earlier site. The earlier provenance note disclosed a Sitepeel export. No redistribution permission for the six extracted clouds was established. See [Sitepeel's terms](https://sitepeel.dev/terms/). This release replaces all six files and the extracted token sheet. The history and earlier site still contain the earlier files.
 
-## Design and assets
+The new cloud sheet was generated from text for this portfolio with OpenAI image generation, without a reference image. Its isolated clouds were trimmed, resized and encoded as transparent WebP images. The share card and visual regression references were rendered from the revised build. The paper plane, letter mark, point fields, portrait treatment and existing project illustrations continue the owner's implementation. New diagrams for VGAM-Net and Incident Commander use inline SVG geometry. Illustrations and interactive examples are schematic and contain no real transcripts, medical photographs, police records or payment data.
 
-The point cloud and four project illustrations are original code carried forward from the earlier portfolio. The interactive examples run locally. The sky redesign uses the owner’s portrait and a custom animated M. mark. Its measured styles and six cloud WebPs come from the [Sitepeel extraction of andikadevs.space](https://sitepeel.dev/design-md/andikadevs.space/). Third-party artwork remains the property of its creators.
+The original work is reserved to the owner under the [repository notice](LICENSE). This does not grant rights over third-party material. No blanket clearance of the inherited visual design or exclusive ownership of generated output is asserted.
 
-The four font families are self-hosted. SIL Open Font Licence notices are included in public/fonts. Lucide icons use the ISC licence with inherited MIT terms for Feather icons.
+## Software and type
+
+- Bricolage Grotesque, Space Grotesk, JetBrains Mono and Caveat retain their SIL Open Font License files alongside the fonts in [public/fonts](public/fonts).
+- React, React DOM and Scheduler retain their MIT notices in [public/licenses](public/licenses).
+- Lucide React retains its ISC notice and the inherited Feather MIT terms in [lucide.txt](public/licenses/lucide.txt). Build and test tooling retain their respective upstream licences.
+
+## Project evidence
+
+| Project | Evidence and limits |
+| --- | --- |
+| [OMIMIND](https://github.com/masood-mashu/omimind-2.0) | Repository description of Omi capture, account scoping, Qdrant retrieval, Lyzr and sample meetings. The example is illustrative. |
+| VGAM-Net | Team project identified in the final-year report. The page describes the question the team explored. Public code, individual technical ownership, implementation details and model results await a matching repository. |
+| [A11yFix](https://github.com/masood-mashu/a11yfix/tree/534ca16b688ef19ba55bad4e231f9ca01d575a73) | The April release records 28 passing tests. The repository contained 28 test definitions at review. This is historical project evidence. No coverage value or WCAG certification is inferred. |
+| [Incident Commander](https://github.com/masood-mashu/incident-commander/tree/76ffef551721dadf532d67678936bc65a0985a97) | [Evaluation summary](https://github.com/masood-mashu/incident-commander/blob/76ffef551721dadf532d67678936bc65a0985a97/outputs/evals/policy_eval_summary.json) and evaluation code identify the trained tabular policy. It resolved 72 of 100 held-out incidents. The heuristic resolved 50 and earned a higher mean reward. |
+| [Project Rainfall](https://github.com/masood-mashu/datathon-2026) | Repository log describes synthetic FIR data and tested query paths. A pending timeline change is identified separately. |
+| [RazP](https://github.com/masood-mashu/RazP/tree/f266a6302eef586313dd51d77d9d706c5cf9721f) | The code and tests document deterministic payment controls. The published test total could not be reconciled against current parameterized tests, so it is omitted. |
+
+Organizer communications corroborated the OpenEnv grand finalist and AI Agent Builder Series Top 100 selections. Those records remain private. The forecasting rank and percentage are withheld pending independent corroboration. The portfolio welcomes inquiries about internships and full-time work without assigning a start date.
