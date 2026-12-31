@@ -26,5 +26,11 @@ dist-ssr
 # Local agent config and metadata
 .agents
 .claude
-.github
 
+
+# Local build and test state
+.vercel/
+playwright-report/
+test-results/
+.env*
+!.env.example
