@@ -21,7 +21,7 @@
 .history svg { color:var(--brand) }
 .history p,.history li { margin-top:10px }
 @media(max-width:850px) {
-  .profile-columns,.history { grid-template-columns:minmax(0,1fr) }
+  .profile-columns,.history,.principles-row { grid-template-columns:minmax(0,1fr) }
   .profile-columns .about-body { margin-bottom:0 }
   .sculpture { order:2; margin-bottom:38px }
   .sculpture canvas { width:min(80vw,320px) }

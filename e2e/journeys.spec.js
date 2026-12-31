@@ -18,6 +18,7 @@ test("skip link, navigation, theme persistence and reduced motion", async ({ pag
   await page.goto("/");
   await expect(page.locator(".site-shell")).toHaveClass(/paused/);
   await expect(page.locator(".flight-trail")).toBeHidden();
+  await expect(page.getByRole("group", { name: "Engineering principles" })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.locator(".skip-link")).toBeFocused();
   await page.keyboard.press("Enter");

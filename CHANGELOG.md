@@ -8,6 +8,7 @@ Changes since [0b8cdf6](https://github.com/masood-mashu/masood-portfolio/commit/
 - Updated the biography with project examples and added “Beyond the code.” with two confirmed selections. Updated contact wording and the public V2 résumé link and evidence.
 - Expanded the deck to OMIMIND, VGAM-Net, A11yFix, Incident Commander, Project Rainfall and RazP. Featured the first three. Added two original diagrams, explanatory examples, result context and conditional links. Documented why the academic entry stays limited.
 - Added six shareable case URLs, page-specific canonical and social metadata, structured data, an automatically generated sitemap, no-script content and true 404s. Preserved dialog interactions, browser history, standard links and focus restoration.
+- Fixed narrow-screen clipping in the principles row and extended the viewport tests. Follow-up review gave the engineering principles an accessible group role, strengthened the docked logo and keyboard focus on pale surfaces, and removed the opaque opening cover so the sky appears as the signature draws.
 
 ## Implementation
 

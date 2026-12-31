@@ -39,6 +39,7 @@ for (const theme of ["light", "dark"]) {
         nodes: v.nodes.map(n => [n.target, n.failureSummary]) }));
       await testInfo.attach(state, { body: JSON.stringify({ summary, incomplete: incomplete.map(v => v.id) }), contentType: "application/json" });
       expect.soft(summary, state).toEqual([]);
+      expect.soft(incomplete.filter(rule => rule.id === "aria-prohibited-attr"), state).toEqual([]);
     }
     await check("page");
     await page.locator(".nav-work").click();
@@ -55,7 +56,7 @@ test("headlines, actions and project maps at portrait and landscape sizes", asyn
     await page.setViewportSize({ width, height });
     const issues = await page.evaluate(() => {
       const failures = [];
-      const selector = "h1 > *, .hero-actions a, .deck-tabs button, .toolkit-row, .contact-details a, .nav-tools button, .nav-link, .footer-mark, .controls button, .flow-buttons button, .contact-title, .project h3";
+      const selector = "h1 > *, .hero-actions a, .deck-tabs button, .toolkit-row, .principles-row strong, .honours li, .history h3, .contact-details a, .nav-tools button, .nav-link, .footer-mark, .controls button, .flow-buttons button, .contact-title, .project h3";
       for (const el of document.querySelectorAll(selector)) {
         const rect = el.getBoundingClientRect();
         if (!rect.width) continue;

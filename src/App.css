@@ -25,6 +25,8 @@ a:hover svg.lucide-arrow-up-right { transform:translate(2px,-2px) }
 .site-header>* { pointer-events:auto }
 .wordmark { display:grid; align-items:center; width:46px; height:44px; padding:2px; justify-self:start; border-radius:50% }
 .wordmark .mascot { filter:drop-shadow(0 1px 3px #03183566) }
+.scrolled .wordmark .mascot { filter:drop-shadow(0 1px 1px #082854) drop-shadow(0 -1px 1px #082854) }
+.site-header :is(a,button):focus-visible { outline:3px solid white; outline-offset:2px; box-shadow:0 0 0 7px #082854 }
 .primary-nav,.nav-tools,.nav-link { display:flex; align-items:center }
 .primary-nav { border:1px solid var(--glass-border); background:#0a234642; border-radius:999px; padding:7px 8px; box-shadow:var(--shadow-glass); backdrop-filter:blur(18px); transition:background .32s }
 .nav-top,.quick-email { display:none }
@@ -47,19 +49,19 @@ a:hover svg.lucide-arrow-up-right { transform:translate(2px,-2px) }
 .nav-tools { justify-self:end; gap:8px }
 .nav-tools button { width:44px; min-height:44px; padding:0 }
 
-/* Flight and cloud layers */
+/* Let the sky paint immediately behind the opening signature. */
 .signature { display:none }
 @media (prefers-reduced-motion:no-preference) {
-  .site-shell:not(.paused) .signature:not([hidden]) { display:grid; position:absolute; inset:0; z-index:5; place-items:center; background:var(--bg); color:var(--brand-strong); pointer-events:none; animation:unveil .3s .4s var(--ease-out) both }
+  .site-shell:not(.paused) .signature:not([hidden]) { display:grid; position:absolute; inset:0; z-index:5; place-items:center; color:white; pointer-events:none; animation:unveil .16s .31s var(--ease-out) both }
   .signature svg { width:min(240px,53vw) }
-  .signature path { stroke-dasharray:1; animation:sign .44s ease-in-out both }
-  .signature circle { animation:mark-in .16s .32s both; transform-box:fill-box; transform-origin:center }
+  .signature path { stroke-dasharray:1; animation:sign .32s ease-in-out both }
+  .signature circle { animation:mark-in .12s .22s both; transform-box:fill-box; transform-origin:center }
   .signature~.hero-grid .hero-copy>*:not(h1),.signature~.hero-grid h1>* { animation-delay:calc(.37s + var(--stagger,0s)) }
   .signature~.hero-grid .hero-mark { animation-delay:.45s }
-  .site-shell:not(.paused) .site-header { animation:header-in .35s .38s both }
+  .site-shell:not(.paused) .site-header { animation:header-in .3s .2s both }
 }
 @keyframes sign { from { stroke-dashoffset:1 } }
-@keyframes unveil { to { opacity:0; visibility:hidden; clip-path:inset(0 0 100% 0) } }
+@keyframes unveil { to { opacity:0; visibility:hidden } }
 @keyframes header-in { from { opacity:0 } }
 .hero { min-height:100svh; display:grid; align-items:center; padding-block:clamp(96px,12svh,144px) clamp(130px,16svh,200px); overflow:clip }
 .hero-grid { position:relative; display:grid; align-items:center; grid-template-columns:minmax(0,1fr) auto; padding-left:clamp(64px,8.5vw,128px); column-gap:4vw; z-index:2 }
@@ -349,7 +351,6 @@ a:hover svg.lucide-arrow-up-right { transform:translate(2px,-2px) }
   .journey .clouds { bottom:0; height:100%; top:auto; transform-origin:center bottom; transform:scaleY(1.6) }
   .hero-actions,.actions { gap:8px; margin-top:24px }
   .pill { padding:0 clamp(12px,4vw,16px); font-size:clamp(10px,2.8vw,12px); letter-spacing:.06em; gap:5px }
-  .principles-row { grid-template-columns:1fr }
   .belt span { font-size:30px; margin-right:32px }
   .site-shell.motion-ready .journey .route { top:21%; height:9% }
   .site-shell.motion-ready .stops { bottom:calc(90px + env(safe-area-inset-bottom,0px)) }
