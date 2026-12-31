@@ -39,7 +39,7 @@ export default function Sculpture({ frozen }) {
     }
     function tick(now) {
       frame = 0;
-      if (!visible || model.paused) return;
+      if (!visible || model.paused || document.hidden) return;
       if (now - last >= 32) {
         phase += Math.min(0.06, (now - last) / 1000);
         last = now;
@@ -58,9 +58,11 @@ export default function Sculpture({ frozen }) {
       if (visible) refresh();
     });
     observer.observe(el);
+    document.addEventListener("visibilitychange", refresh);
     refresh();
     return () => {
       observer.disconnect();
+      document.removeEventListener("visibilitychange", refresh);
       cancelAnimationFrame(frame);
       model.refresh = null;
     };

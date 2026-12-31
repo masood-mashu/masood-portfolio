@@ -17,12 +17,10 @@
 .work dialog button:focus-visible,.work dialog a:focus-visible { outline-color:var(--fg) }
 .options { margin-block:20px }
 .meta { font-size:14px }
-.copy-status { position:absolute; bottom:14%; z-index:3; width:100%; color:white; text-shadow:0 1px 3px var(--sky-900) }
-.city { justify-content:center }
 .profile-columns { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); align-items:center; gap:5vw }
 .profile-columns .about-body { margin-block:36px }
 .sculpture { max-width:100%; min-width:0; text-align:center }
-.sculpture canvas { width:min(100%,420px); height:auto; cursor:grab; touch-action:none }
+.sculpture canvas { width:min(100%,420px); height:auto; cursor:grab; touch-action:pan-y pinch-zoom }
 .sculpture canvas:active { cursor:grabbing }
 .controls { justify-content:center; font-size:14px }
 .controls button,.work dialog .round,.example .label button { display:grid; place-items:center; padding:0; width:42px }

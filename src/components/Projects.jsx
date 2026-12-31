@@ -7,15 +7,15 @@ import FeaturedProject from "./FeaturedProject";
 const deck = [featuredProject, ...projects];
 const icons = [AudioLines, Network, Accessibility, ShieldCheck];
 
-function SystemMap({ project }) {
+function SystemMap({ project, preview = false }) {
   const Icon = icons[deck.indexOf(project)] || Network;
   return (
     <div className={"system-map map-" + project.number}>
       <div className="map-bar"><span className="lights"><i/><i/><i/></span>{project.name} / System map</div>
-      {project === featuredProject ? <FeaturedProject /> : (
+      {project === featuredProject && !preview ? <FeaturedProject /> : (
         <div className="map-flow">
           <Icon size={62} strokeWidth={1.5} />
-          <ol>{project.architecture.map((step,i) => <li key={step}><span>0{i+1}</span>{step}</li>)}</ol>
+          <ol>{project.architecture.map((step,i) => <li key={i}><span>0{i+1}</span>{step.name || step}</li>)}</ol>
           <p>{project.note || project.evidence}</p>
         </div>
       )}
@@ -34,12 +34,27 @@ export default function Projects() {
   function begin(e) {
     if (!e.isPrimary || e.button !== 0 || e.target.closest("button")) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    start.current = e.clientX;
+    start.current = { x: e.clientX, y: e.clientY, time: e.timeStamp };
+  }
+  function drag(e) {
+    if (!start.current || !e.isPrimary) return;
+    const dx = e.clientX - start.current.x;
+    if (Math.abs(dx) < Math.abs(e.clientY - start.current.y)) return;
+    const node = e.currentTarget;
+    node.classList.add("dragging");
+    node.style.setProperty("--drag", Math.max(-1, Math.min(1, dx / node.clientWidth)));
   }
   function end(e) {
-    if (start.current === null || !e.isPrimary) return;
-    const dx = e.clientX - start.current;
-    if (Math.abs(dx) > 45) shift(dx > 0 ? -1 : 1);
+    if (!start.current || !e.isPrimary) return;
+    const dx = e.clientX - start.current.x;
+    const dy = e.clientY - start.current.y;
+    const speed = Math.abs(dx) / Math.max(1, e.timeStamp - start.current.time);
+    if (e.type === "pointerup" && Math.abs(dx) > Math.abs(dy) &&
+        (Math.abs(dx) > 50 || (Math.abs(dx) > 22 && speed > .45))) {
+      shift(dx > 0 ? -1 : 1);
+    }
+    e.currentTarget.classList.remove("dragging");
+    e.currentTarget.style.removeProperty("--drag");
     start.current = null;
   }
 
@@ -47,16 +62,15 @@ export default function Projects() {
     <section className="work sky" id="work" aria-labelledby="work-title">
       <div className="section-wrap">
         <div className="work-heading">
-          <h2 id="work-title"><em>[</em> Selected work <em>]</em></h2>
-          <a href="https://github.com/masood-mashu" target="_blank" rel="noreferrer" className="text-action">All repositories <ArrowUpRight size={15}/></a>
+          <h2 id="work-title"><em>[</em> Work <em>]</em></h2>
         </div>
-        <p className="work-intro">A few systems I’ve been building, from the first question through the working parts.</p>
+        <p className="work-intro">Four projects, from meeting memory to payment recovery.</p>
         <div className="deck" role="group" aria-roledescription="carousel" aria-label="Project system maps"
           onKeyDown={e => { if (e.key === "ArrowRight") shift(1); if (e.key === "ArrowLeft") shift(-1); }}>
           <div className="deck-info">
             <div className="switcher">
               <button aria-label="Previous project" onClick={() => shift(-1)}><ChevronLeft/></button>
-              <span aria-live="polite" aria-atomic="true">{project.number} / {String(deck.length).padStart(2,"0")}<span className="sr-only"> {project.name}</span></span>
+              <span aria-live="polite" aria-atomic="true"><b>{project.number}</b> / {String(deck.length).padStart(2,"0")}<span className="sr-only"> {project.name}</span></span>
               <button aria-label="Next project" onClick={() => shift(1)}><ChevronRight/></button>
             </div>
             <article key={project.name} className="project">
@@ -76,12 +90,22 @@ export default function Projects() {
             </article>
           </div>
           <div className="stage">
-            <div className="cards" onPointerDown={begin} onPointerUp={end} onPointerCancel={() => { start.current = null; }}>
-              <SystemMap key={project.name} project={project}/>
+            <div className="cards" onPointerDown={begin} onPointerMove={drag} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}>
+              {deck.map((item, i) => {
+                const offset = (i - index + deck.length) % deck.length;
+                return (
+                  <div key={item.number} className="map-layer" data-offset={offset} inert={offset !== 0}>
+                    <SystemMap project={item} preview={offset !== 0} />
+                  </div>
+                );
+              })}
             </div>
             <span className="hand">Drag to explore ↝</span>
           </div>
-          <div className="deck-tabs">{deck.map((p,i) => <button key={p.name} onClick={() => setIndex(i)} aria-pressed={i===index}>{p.name}</button>)}</div>
+          <div className="deck-tabs">
+            {deck.map((p,i) => <button key={p.name} onClick={() => setIndex(i)} aria-pressed={i===index}>{p.name}</button>)}
+            <a href="https://github.com/masood-mashu" target="_blank" rel="noreferrer" className="text-action">All repositories <ArrowUpRight size={15}/></a>
+          </div>
         </div>
       </div>
       {open && <CaseStudy project={open} close={() => select(null)} />}

@@ -1,10 +1,11 @@
 import { createElement } from "react";
-import { ArrowUpRight, Moon, Sun, Pause, Play, BriefcaseBusiness, UserRound, Blocks, Mail, Route } from "lucide-react";
+import { ArrowUpRight, Moon, Sun, Pause, Play, BriefcaseBusiness, UserRound, Blocks, Mail, Route, House, MessageCircle } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
+import { Mark } from "./Sky";
 
 const links = [
-  ["Work", "work", BriefcaseBusiness], ["About", "about", UserRound],
-  ["Process", "process", Route], ["Toolkit", "toolkit", Blocks], ["Contact", "contact", Mail],
+  ["Home", "top", House], ["About", "about", UserRound], ["Work", "work", BriefcaseBusiness],
+  ["Process", "process", Route], ["Toolkit", "toolkit", Blocks], ["Contact", "contact", MessageCircle],
 ];
 
 export default function Navbar({ paused, onMotion }) {
@@ -13,15 +14,20 @@ export default function Navbar({ paused, onMotion }) {
   const motionLabel = paused ? "Enable motion" : "Pause motion";
   return (
     <header className="site-header">
-      <a className="wordmark" href="#top" aria-label="Mohammed Masood, home">M<span>.</span></a>
-      <nav className="primary-nav" aria-label="Main navigation">
-        {links.map(([label, id, Icon]) => (
-          <a className="nav-link" href={"#" + id} key={id}>{createElement(Icon, {size:18, "aria-hidden":true})}{label}</a>
-        ))}
-        <a className="nav-cta" href="mailto:masoodmashu03@gmail.com">Let’s talk <ArrowUpRight size={15} /></a>
+      <a className="wordmark" href="#top" aria-label="Mohammed Masood, home"><Mark /></a>
+      <nav className="nav-dock" aria-label="Main navigation">
+        <div className="primary-nav">
+          {links.map(([label, id, Icon]) => (
+            <a className={"nav-link nav-" + id} href={"#" + id} key={id} aria-label={label}>
+              {createElement(Icon, {size:17, "aria-hidden":true})}<span>{label}</span>
+            </a>
+          ))}
+          <a className="nav-cta" href="mailto:masoodmashu03@gmail.com">Let’s talk <ArrowUpRight size={15} /></a>
+        </div>
+        <a className="quick-email" href="mailto:masoodmashu03@gmail.com" aria-label="Email Mohammed"><Mail size={18}/></a>
       </nav>
       <div className="nav-tools">
-        <a href="/Mohammed-Masood-Resume.pdf" target="_blank" rel="noreferrer">Resume <ArrowUpRight size={14}/></a>
+        <a href="/Mohammed-Masood-Resume.pdf" target="_blank" rel="noreferrer">Résumé <ArrowUpRight size={14}/></a>
         <button className="motion" onClick={onMotion} aria-label={motionLabel} title={motionLabel} aria-pressed={paused}>
           {paused ? <Play size={15}/> : <Pause size={15}/>}
         </button>

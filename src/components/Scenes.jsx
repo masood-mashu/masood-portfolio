@@ -1,6 +1,6 @@
 import { createElement } from "react";
-import { Clouds, Plane } from "./Sky";
-import { projects, featuredProject, toolkit } from "../data/projects";
+import { Clouds } from "./Sky";
+import { toolkit } from "../data/projects";
 import { ScanSearch, Blocks, ListChecks } from "lucide-react";
 
 export function Identity() {
@@ -8,15 +8,29 @@ export function Identity() {
     <section id="about" className="identity" data-scene="portrait" aria-label="About Mohammed">
       <div className="portrait-pin">
         <div className="portrait sky">
-          <h2>Mohammed <em>Masood</em></h2>
-          <svg className="subject" viewBox="0 0 680 880" role="img" aria-label="Mohammed Masood">
-            {/* This outline follows the current photo. Remove clipPath on the image for a transparent replacement. */}
+          <h2><span>Mohammed</span> <em>Masood</em></h2>
+          <svg className="subject" viewBox="0 34 1066 1380" role="img" aria-label="Mohammed Masood">
+            {/* Keep the outline in the original JPEG's coordinates and crop only the viewport. */}
             <defs><clipPath id="portrait-outline">
-              <path d="M0 880V666Q15 604 36 596L81 565C162 546 240 511 265 478L270 398Q256 382 252 350C224 352 212 282 222 265Q226 256 234 262L232 208 219 153Q225 130 240 108L270 76Q292 56 343 52L380 47Q430 48 459 81Q507 109 512 169L483 241 466 286C504 235 489 357 457 361L439 405 439 488C451 537 527 555 590 583Q618 597 650 629Q671 669 680 728V880Z"/>
+              <path d="M0 1600V1420 Q15 1132 101 1060 L207 1000 L311 939 L366 856
+                Q376 843 400 825 L396 767 Q368 732 354 674
+                C332 684 314 633 299 586 Q293 513 327 527 L309 479
+                Q281 457 278 434 Q246 410 265 369 Q266 314 286 302
+                Q292 247 316 264 Q317 226 354 208 Q361 184 380 182
+                Q402 152 451 157 Q475 134 514 141 Q540 125 572 136
+                Q600 119 635 151 Q664 159 679 181 Q730 212 734 241
+                Q740 262 763 285 Q783 318 781 369 Q791 415 757 433
+                L723 523 Q760 493 758 562 C752 617 728 680 707 666
+                Q699 720 683 754 L687 824 Q713 848 730 876 L764 920
+                L890 981 Q972 1007 993 1022 Q1057 1058 1066 1410 V1600Z"/>
             </clipPath></defs>
-            <image href="/portrait.jpg" width="680" height="880" clipPath="url(#portrait-outline)"/>
+            <image href="/portrait.jpg" width="1066" height="1600" clipPath="url(#portrait-outline)"/>
           </svg>
-          <p>I build thoughtful interfaces around systems that need to <em>work in the real world.</em></p>
+          <p>I build interfaces for <em>complex systems.</em></p>
+          <div className="portrait-depth" aria-hidden="true">
+            <img src="/sky/sky-cloud-c-700.webp" alt="" />
+            <img src="/sky/sky-cloud-a-700.webp" alt="" />
+          </div>
           <Clouds />
         </div>
       </div>
@@ -56,9 +70,8 @@ export function Journey() {
         <h2 id="process-title">How I like <em>to work.</em></h2>
         <div className="route">
           <svg viewBox="0 0 1000 200" preserveAspectRatio="none" fill="none" aria-hidden="true">
-            <path d="M0 180Q260 -70 550 130T1000 20" stroke="white" strokeWidth="2" strokeDasharray="7 8"/>
+            <path d="M0 190Q500 -150 1000 190" stroke="white" strokeWidth="2" strokeDasharray="1 9" strokeLinecap="round"/>
           </svg>
-          <Plane />
         </div>
         <ol>
           {steps.map(([Icon,title,caption,principle],i) => (
@@ -68,30 +81,16 @@ export function Journey() {
             </li>
           ))}
         </ol>
+        <div className="stops" role="group" aria-label="Process steps">
+          {steps.map(([, title], i) => (
+            <button key={title} onClick={e => {
+              const section = e.currentTarget.closest("section");
+              const distance = section.offsetHeight - section.firstElementChild.offsetHeight;
+              window.scrollBy({ top: section.getBoundingClientRect().top + distance * i / (steps.length - 1) });
+            }}>{title}</button>
+          ))}
+        </div>
         <Clouds />
-      </div>
-    </section>
-  );
-}
-
-const results = [
-  [featuredProject.number, featuredProject.architecture.length, featuredProject.name, "Stages from capture to a grounded answer"],
-  ...projects.filter(p => p.evidence).map(p => {
-    const [count, ...description] = p.evidence.split(" ");
-    return [p.number, count, p.name, description.join(" ")];
-  }),
-];
-
-export function Results() {
-  return (
-    <section className="results" data-scene="results" aria-labelledby="result-title" style={{ "--cards": results.length }}>
-      <div className="results-pin section-wrap">
-        <div><p className="eyebrow">Field notes / 2026</p><h2 id="result-title">The details are <em>the point.</em></h2></div>
-        <ol>
-          {results.map(([number,count,name,detail]) => <li key={name}>
-            <span className="eyebrow">{number} / {name}</span><strong>{count}</strong><p>{detail}</p>
-          </li>)}
-        </ol>
       </div>
     </section>
   );
