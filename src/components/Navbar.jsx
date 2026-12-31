@@ -28,10 +28,10 @@ export default function Navbar({ paused, onMotion }) {
       </nav>
       <div className="nav-tools">
         <a href="/Mohammed-Masood-Resume.pdf" target="_blank" rel="noreferrer">Résumé <ArrowUpRight size={14}/></a>
-        <button className="motion" onClick={onMotion} aria-label={motionLabel} title={motionLabel} aria-pressed={paused}>
+        <button className="motion" onClick={onMotion} aria-label={motionLabel} title={motionLabel}>
           {paused ? <Play size={15}/> : <Pause size={15}/>}
         </button>
-        <button onClick={() => setIsDark(!isDark)} aria-label={themeLabel} title={themeLabel} aria-pressed={isDark}>
+        <button onClick={() => setIsDark(!isDark)} aria-label={themeLabel} title={themeLabel}>
           {isDark ? <Moon size={18}/> : <Sun size={19} color="#ab5900" />}
         </button>
       </div>

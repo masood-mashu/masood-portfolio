@@ -44,11 +44,11 @@ export function trackFlight(shell, paused) {
     trail.forEach(dot => remove(dot, "opacity", "transform"));
     started = false;
     lastTime = angle = route = null;
-    position = window.scrollY;
+    position = null;
   }
   let frame, lastTime, route, offsets, contactTop, active, currentStop, angle;
   let failed = false, dirty = true, phone, started = false;
-  let position = window.scrollY;
+  let position = null;
 
   function measure() {
     const enabled = media.matches && !paused && !failed;
@@ -133,6 +133,7 @@ export function trackFlight(shell, paused) {
     // Time-based damping gives the same settling time on 60 and 120 Hz screens.
     const dt = Math.min(34, now - (lastTime ?? now - 16));
     lastTime = now;
+    position ??= y;
     const distance = y - position;
     if (Math.abs(distance) < .25 || Math.abs(distance) > innerHeight) position = y;
     else {
@@ -179,17 +180,27 @@ export function trackFlight(shell, paused) {
     resetMotion();
     invalidate();
   }
+  // Keep background animations from compositing outside the viewport.
+  const ambient = window.IntersectionObserver && new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => target.classList.toggle("offscreen", !isIntersecting));
+  });
+  const layers = shell.querySelectorAll(".hero, .portrait, .belt, .journey-pin, .site-footer");
+  layers.forEach(layer => ambient?.observe(layer));
   const observer = new ResizeObserver(invalidate);
   [shell, ...sections, ...scenes.map(s => s.node), contact].forEach(el => observer.observe(el));
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", resize);
   media.addEventListener("change", breakpoint);
   document.addEventListener("visibilitychange", visibility);
-  if (document.hidden) visibility();
-  else draw(performance.now());
+  // Let the browser lay out the initial scene before reading its geometry.
+  // ResizeObserver schedules the first measured frame and later font reflows.
+  shell.classList.toggle("motion-ready", media.matches && !paused);
+  visibility();
   return () => {
     cancelAnimationFrame(frame);
     observer.disconnect();
+    ambient?.disconnect();
+    layers.forEach(layer => layer.classList.remove("offscreen"));
     resetMotion();
     header.classList.remove("scrolled", "at-footer");
     shell.classList.remove("hidden-tab");

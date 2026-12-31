@@ -1,11 +1,14 @@
+import { useState } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { Clouds, Mark } from "./Sky";
+import { Cloud, Clouds, Mark } from "./Sky";
 
-export default function Hero() {
+export default function Hero({ paused }) {
+  const [signed, setSigned] = useState(() => paused || location.pathname !== "/" || Boolean(location.hash));
   return (
     <section className="flight" id="top" data-scene="flight" aria-labelledby="hero-title">
       <div className="hero sky">
-        <div className="signature" aria-hidden="true">
+        <div className="signature" aria-hidden="true" hidden={signed}
+          onAnimationEnd={event => { if (event.animationName === "unveil") setSigned(true); }}>
           <svg viewBox="0 0 300 130" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round">
             <path pathLength="1" d="M14 93Q53 70 89 23C105 3 40 126 65 99Q113 45 135 29C144 23 91 111 122 94C157 73 208 5 199 27L157 103Q226 26 241 24C246 24 170 126 228 86L269 61M31 111Q121 81 287 86"/>
             <circle cx="263" cy="99" r="5" stroke="none" fill="var(--coral)" />
@@ -31,7 +34,7 @@ export default function Hero() {
           <p className="hero-side">Full-stack &nbsp; / &nbsp; AI &nbsp; / &nbsp; Data</p>
         </div>
         <div className="high-clouds" aria-hidden="true">
-          {["f","a","d"].map(id => <img key={id} src={`/sky/${id}.webp`} alt="" />)}
+          {["f","a","d"].map(id => <Cloud key={id} id={id}/>)}
         </div>
         <Clouds />
         <a className="go-down" href="#about" aria-label="Scroll to about"><ArrowDown size={18}/></a>

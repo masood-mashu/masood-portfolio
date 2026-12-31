@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import { Clouds } from "./Sky";
+import { Cloud, Clouds } from "./Sky";
 import { toolkit } from "../data/projects";
 import { ScanSearch, Blocks, ListChecks } from "lucide-react";
 
@@ -28,8 +28,8 @@ export function Identity() {
           </svg>
           <p>I build interfaces for <em>complex systems.</em></p>
           <div className="portrait-depth" aria-hidden="true">
-            <img src="/sky/c.webp" alt="" />
-            <img src="/sky/a.webp" alt="" />
+            <Cloud id="c" />
+            <Cloud id="a" />
           </div>
           <Clouds />
         </div>

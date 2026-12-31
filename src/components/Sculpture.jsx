@@ -19,7 +19,7 @@ export default function Sculpture({ frozen }) {
   useEffect(() => {
     const el = canvas.current;
     const model = control.current;
-    if (!el?.getContext("2d")) {
+    if (!el?.getContext("2d") || !window.IntersectionObserver || !window.ResizeObserver) {
       const notice = requestAnimationFrame(() => setUnavailable(true));
       return () => cancelAnimationFrame(notice);
     }

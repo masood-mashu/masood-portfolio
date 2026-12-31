@@ -11,15 +11,15 @@ export default function CaseStudy({ project, close, trigger }) {
   const current = valid && (detail.choices[step] ?? detail.choices[0]);
   useEffect(() => {
     const el = ref.current;
-    const opener = trigger?.current || document.activeElement;
-    if (!window.history.state?.fromDeck) opener?.closest("section")?.scrollIntoView({ behavior: "instant" });
+    if (!window.history.state?.fromDeck) {
+      trigger.current?.closest("section")?.scrollIntoView({ behavior: "instant" });
+    }
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     el.showModal();
     return () => {
       el.close();
       document.body.style.overflow = overflow;
-
     };
   }, [trigger]);
   return (

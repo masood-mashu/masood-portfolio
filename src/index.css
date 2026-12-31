@@ -22,7 +22,7 @@ svg { display:block; flex-shrink:0 }
 ::selection { color:var(--ink); background:var(--sun) }
 .sr-only,.skip-link:not(:focus) { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; white-space:nowrap }
 .skip-link:focus { position:fixed; z-index:100; background:var(--bg); padding:18px }
-.hidden-tab *,.hidden-tab *::before,.hidden-tab *::after { animation-play-state:paused!important }
+:is(.hidden-tab,.offscreen) *,:is(.hidden-tab,.offscreen) *::before,:is(.hidden-tab,.offscreen) *::after { animation-play-state:paused!important }
 html { scroll-padding-block:84px 20px }
 #top,#about,#process,#work,#toolkit,#contact { scroll-margin-top:-84px }
 @media (max-width:760px) { html { scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom,0px)) } }

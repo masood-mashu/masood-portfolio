@@ -1,9 +1,10 @@
-import { useRef } from "react";
+import { lazy, Suspense, useRef } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Network, Accessibility, ShieldCheck, AudioLines, ScanEye, Siren } from "lucide-react";
 import { projects as deck, ordinal, projectPath } from "../data/projects";
 import { useCaseStudy } from "./useCaseStudy";
-import CaseStudy from "./CaseStudy";
 import FeaturedProject from "./FeaturedProject";
+
+const CaseStudy = lazy(() => import("./CaseStudy"));
 
 const icons = {
   omimind: AudioLines, "vgam-net": ScanEye, a11yfix: Accessibility,
@@ -125,7 +126,11 @@ export default function Projects() {
           </div>
         </div>
       </div>
-      {open && <CaseStudy key={open.id} project={open} close={close} trigger={trigger} />}
+      {open && (
+        <Suspense fallback={<p role="status">Opening {open.name}…</p>}>
+          <CaseStudy key={open.id} project={open} close={close} trigger={trigger} />
+        </Suspense>
+      )}
     </section>
   );
 }

@@ -50,7 +50,7 @@ a:hover svg.lucide-arrow-up-right { transform:translate(2px,-2px) }
 /* Flight and cloud layers */
 .signature { display:none }
 @media (prefers-reduced-motion:no-preference) {
-  .site-shell:not(.paused) .signature { display:grid; position:absolute; inset:0; z-index:5; place-items:center; background:var(--bg); color:var(--brand-strong); pointer-events:none; animation:unveil .3s .4s var(--ease-out) both }
+  .site-shell:not(.paused) .signature:not([hidden]) { display:grid; position:absolute; inset:0; z-index:5; place-items:center; background:var(--bg); color:var(--brand-strong); pointer-events:none; animation:unveil .3s .4s var(--ease-out) both }
   .signature svg { width:min(240px,53vw) }
   .signature path { stroke-dasharray:1; animation:sign .44s ease-in-out both }
   .signature circle { animation:mark-in .16s .32s both; transform-box:fill-box; transform-origin:center }
@@ -95,6 +95,7 @@ a:hover svg.lucide-arrow-up-right { transform:translate(2px,-2px) }
 }
 .mascot-note { position:absolute; bottom:105%; left:50%; translate:-50% 0; width:max-content; max-width:220px; background:white; color:var(--ink); font-size:14px; font-weight:600; padding:11px 16px; border-radius:18px; box-shadow:var(--shadow-md); opacity:0; transition:opacity var(--dur-base); pointer-events:none }
 .hero-mark:is(:hover,:focus-visible) .mascot-note { opacity:1 }
+.high-clouds img,.portrait-depth img,.clouds img { height:auto }
 .high-clouds { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden }
 .high-clouds img { position:absolute; width:31%; opacity:.6; animation:drift 24s ease-in-out alternate infinite }
 .high-clouds img:first-child { left:41%; top:9%; width:13%; filter:blur(7px); opacity:.42 }

@@ -1,8 +1,14 @@
+const height = { a: 372, b: 350, c: 162, d: 510, e: 246, f: 376 };
+
+export function Cloud({ id }) {
+  return <img src={"/sky/" + id + ".webp"} width="600" height={height[id]} alt="" draggable="false" />;
+}
+
 export function Clouds({ className = "" }) {
   return (
     <div className={"clouds " + className} aria-hidden="true">
       {["c","e","a","f","b","d","e"].map((id, i) => (
-        <div key={i}><img src={"/sky/" + id + ".webp"} alt="" draggable="false" /></div>
+        <div key={i}><Cloud id={id}/></div>
       ))}
     </div>
   );

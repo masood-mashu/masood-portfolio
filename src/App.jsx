@@ -24,21 +24,12 @@ function AppContent() {
     const frame = requestAnimationFrame(() => target.scrollIntoView({ behavior: "instant" }));
     return () => cancelAnimationFrame(frame);
   }, []);
-  useEffect(() => {
-    const meta = document.querySelector('meta[name="theme-color"]');
-    const update = () => meta?.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--hero-from").trim());
-    const observer = new MutationObserver(update);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    update();
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <div ref={shell} className={paused ? "site-shell paused" : "site-shell"}>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar paused={paused} onMotion={toggleMotion} />
       <main id="main-content">
-        <Hero />
+        <Hero paused={paused} />
         <Identity />
         <About paused={paused} />
         <Paint />
