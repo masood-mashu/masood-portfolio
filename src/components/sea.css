@@ -1,6 +1,12 @@
+.waves { position:absolute; inset:0; z-index:-1 }
+.waves i { position:absolute; left:0; top:var(--top); height:90px; width:calc(100% + 780px); background:var(--wave); mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 38 Q150 8 300 38 T600 38 V100 H0 Z'/%3E%3C/svg%3E") 0 0/var(--tile) 100% repeat-x; animation:wave-roll var(--speed) linear infinite; --top:0px; --wave:var(--sea-back); --speed:26s; --tile:750px }
+.waves i:nth-child(2) { --top:20px; --wave:var(--sea-mid); --speed:19s; --tile:610px; animation-direction:reverse }
+.waves i:nth-child(3) { --top:40px; --wave:var(--sea-top); --speed:14s; --tile:490px }
+.waves:after { content:""; position:absolute; inset:110px 0 0; background:repeating-linear-gradient(110deg,transparent 0 5%,#ffffff12 8%,transparent 12% 19%); mask-image:linear-gradient(black,transparent 70%); animation:rays 9s ease-in-out infinite alternate }
+
 .contact-section {
   text-align:center;
-  background:linear-gradient(var(--hero-from),var(--hero-mid) 33%,var(--hero-to) 65%,var(--horizon));
+  background:linear-gradient(var(--hero-from),var(--hero-mid) 33%,var(--hero-to) 77%,var(--horizon));
 }
 .contact-inner { padding-block:clamp(106px,11vw,172px) clamp(140px,20svh,260px); position:relative }
 .contact-copy { display:grid; justify-items:center; gap:22px }
@@ -53,7 +59,7 @@
   to { transform:translate3d(12px,-85svh,0); opacity:0 }
 }
 @media (max-width:760px) {
-  .contact-title { font-size:clamp(42px,11vw,78px) }
+  .contact-title { font-size:clamp(37px,11vw,78px) }
   .contact-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:355px; gap:9px }
   .contact-details a { font-size:14px; padding-inline:8px; gap:6px }
   .contact-inner { padding-bottom:clamp(118px,18svh,178px) }

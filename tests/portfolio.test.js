@@ -2,11 +2,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { sample, renderer } from "../src/components/field.js";
 import { studies } from "../src/data/studies.js";
-import { featuredProject, projects } from "../src/data/projects.js";
+import { projects } from "../src/data/projects.js";
 
 test("every project offers a distinct set of complete illustrative examples", () => {
-  for (const { number } of [featuredProject, ...projects]) {
-    const { summary, problem, choice, choices } = studies[number];
+  for (const { id } of projects) {
+    const { summary, problem, choice, choices } = studies[id];
     for (const s of [summary, problem, choice]) assert.ok(s.length > 45);
     assert.ok(choices.length >= 3);
     assert.equal(new Set(choices.map(([label]) => label)).size, choices.length);

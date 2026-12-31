@@ -24,7 +24,7 @@ export default function Contact() {
         <div className="contact-copy">
           <p className="eyebrow section-kicker"><span className="eyebrow-mark" aria-hidden="true" /> Get in touch</p>
           <h2 className="contact-title" id="contact-title">Have a good<br />problem in <em>mind?</em></h2>
-          <p>I’m open to internships and full-time roles in software engineering, applied AI and data.</p>
+          <p>Get in touch about internships and full-time roles in software engineering, applied AI and data.</p>
         </div>
         <div className="contact-details">
           <a className="contact-email" href={"mailto:" + email}><Mail size={17} aria-hidden="true" /> Email</a>

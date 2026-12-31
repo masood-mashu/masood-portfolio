@@ -1,5 +1,5 @@
 import Sculpture from "./Sculpture";
-import { ArrowUpRight, GraduationCap, MapPin, BriefcaseBusiness, Trophy } from "lucide-react";
+import { ArrowUpRight, GraduationCap, MapPin, BriefcaseBusiness } from "lucide-react";
 
 export default function About({ paused }) {
   return (
@@ -13,9 +13,8 @@ export default function About({ paused }) {
         <div className="sculpture"><Sculpture frozen={paused} /></div>
         <div className="about-body">
           <p className="about-lede">I’m a final-year Computer Science and Engineering student in Bengaluru, working across software, data, and applied AI.</p>
-          <p>I’m drawn to problems where the answer needs more than a clever model: useful context, clear boundaries, reliable behavior, and an interface that helps someone make sense of the result.</p>
-          <p>That usually means following an idea past the prototype—into the data flow, the failure cases, and the small details a person has to trust.</p>
-          <p>I build web applications with React, Python and FastAPI. In OMIMIND, I show which part of a meeting supports an answer. In RazP, I wrote rules that can reject a model’s recommendation before it reaches a customer.</p>
+          <p>When a meeting assistant assigns a task to someone, I want to see the line where they agreed to it. That’s why OMIMIND retrieves the conversation before it asks a model for an answer.</p>
+          <p>In RazP, the risk is a duplicate payment reminder. I wrote rules that can reject a suggestion even when the model is confident. I like building the parts of a system that let people check its work.</p>
           <div className="about-facts">
             <div className="about-fact"><MapPin size={16} aria-hidden="true" /><span><small>Based in</small>Bengaluru, India</span></div>
           </div>
@@ -45,18 +44,14 @@ export default function About({ paused }) {
             </p>
           </div>
         </div>
-        <div>
-          <Trophy />
-          <div>
-            <h3>Hackathons and competitions</h3>
-            <ul>
-              <li>Meta × PyTorch OpenEnv grand finalist with A11yFix</li>
-              <li>Top 100, AI Agent Builder Series grand finale</li>
-              <li>4th of 83 BIT teams, Cisco Forecast League</li>
-            </ul>
-          </div>
-        </div>
       </div>
+      <section className="honours" aria-labelledby="honours-title">
+        <h3 id="honours-title">Beyond <em>the code.</em></h3>
+        <ul>
+          <li><span>Grand finalist</span>Meta × PyTorch OpenEnv Hackathon</li>
+          <li><span>Top 100 builders</span>AI Agent Builder Series Grand Finale</li>
+        </ul>
+      </section>
       <div className="principles-row" aria-label="Engineering principles">
         <span>01 <strong>Evidence before confidence</strong></span>
         <span>02 <strong>Rules where they matter</strong></span>

@@ -1,5 +1,5 @@
 export const studies = {
-  "01": {
+  omimind: {
     title: "What did we decide in that meeting?",
     summary:
       "A private meeting assistant that traces answers back to what people actually said.",
@@ -26,7 +26,7 @@ export const studies = {
       ],
     ],
   },
-  "02": {
+  rainfall: {
     title: "One search box, four kinds of evidence.",
     summary:
       "A prototype for exploring synthetic Karnataka police records in plain language.",
@@ -58,7 +58,7 @@ export const studies = {
       ],
     ],
   },
-  "03": {
+  a11yfix: {
     title: "Can an agent learn what to fix first?",
     summary:
       "A training environment where agents find and repair accessibility issues on a limited budget.",
@@ -85,14 +85,14 @@ export const studies = {
       ],
     ],
   },
-  "04": {
+  razp: {
     title: "Where should a model’s authority end?",
     summary:
       "A payment recovery prototype that checks AI suggestions against explicit rules.",
     problem:
       "A failed payment can produce duplicate events. A plausible suggestion from a model is a poor reason to contact someone twice.",
     choice:
-      "Gemini proposes an action. Code checks event identity, timing and policy before any state change. The audit ledger records what happened.",
+      "I separated the model proposal from its execution. My policy layer checks event identity, timing and policy before any state change. The audit ledger records what happened.",
     prompt: "Test a sample reminder against the rules",
     choices: [
       [
@@ -110,6 +110,30 @@ export const studies = {
         "Defer the reminder",
         "The proposed message falls outside the contact window.",
       ],
+    ],
+  },
+  "vgam-net": {
+    title: "What explains a prediction?",
+    summary: "Our final-year team at Bangalore Institute of Technology explored explainability in retinal image analysis.",
+    problem: "A prediction on its own leaves the person reviewing a photograph with a second question. Which parts of this image were important?",
+    choice: "I worked with three classmates on this project. These are the questions I use to explain the work when we discuss it.",
+    prompt: "Choose a question for a project review",
+    choices: [
+      ["Image", "What is visible?", "Start with the photograph and consider whether its quality limits interpretation."],
+      ["Evidence", "Where is the signal?", "Ask what would help a reviewer connect an output to the visible features."],
+      ["Limits", "Would this generalize?", "Check how a change of camera or dataset might affect the conclusion."],
+    ],
+  },
+  "incident-commander": {
+    title: "Did that intervention really fix the outage?",
+    summary: "An incident simulator for comparing how agents respond under pressure.",
+    problem: "A dashboard can look healthy for one step even when the cause of an outage is still present. A useful test has to wait for consequences.",
+    choice: "I modeled hidden dependencies and delayed effects, then compared policies on the same test split. Tracking reward alongside resolution revealed how often agents traded extra actions for a fix.",
+    prompt: "Follow an illustrative incident",
+    choices: [
+      ["Observe", "Latency is climbing", "A slow dependency and a local failure can look the same from the first alert."],
+      ["Intervene", "Consider a rollback", "Check the available evidence and approval requirements before changing state."],
+      ["Reassess", "Look for sustained recovery", "Recheck the dependencies after delayed effects have had time to surface."],
     ],
   },
 };

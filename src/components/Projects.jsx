@@ -1,18 +1,21 @@
-import { useRef, useState } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Network, Accessibility, ShieldCheck, AudioLines } from "lucide-react";
-import { featuredProject, projects } from "../data/projects";
+import { useRef } from "react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Network, Accessibility, ShieldCheck, AudioLines, ScanEye, Siren } from "lucide-react";
+import { projects as deck, ordinal, projectPath } from "../data/projects";
+import { useCaseStudy } from "./useCaseStudy";
 import CaseStudy from "./CaseStudy";
 import FeaturedProject from "./FeaturedProject";
 
-const deck = [featuredProject, ...projects];
-const icons = [AudioLines, Network, Accessibility, ShieldCheck];
+const icons = {
+  omimind: AudioLines, "vgam-net": ScanEye, a11yfix: Accessibility,
+  "incident-commander": Siren, rainfall: Network, razp: ShieldCheck,
+};
 
 function SystemMap({ project, preview = false }) {
-  const Icon = icons[deck.indexOf(project)] || Network;
+  const Icon = icons[project.id] || Network;
   return (
-    <div className={"system-map map-" + project.number}>
+    <div className={"system-map map-" + project.id}>
       <div className="map-bar"><span className="lights"><i/><i/><i/></span>{project.name} / System map</div>
-      {project === featuredProject && !preview ? <FeaturedProject /> : (
+      {project.id === "omimind" && !preview ? <FeaturedProject project={project} /> : (
         <div className="map-flow">
           <Icon size={62} strokeWidth={1.5} />
           <ol>{project.architecture.map((step,i) => <li key={i}><span>0{i+1}</span>{step.name || step}</li>)}</ol>
@@ -24,10 +27,10 @@ function SystemMap({ project, preview = false }) {
 }
 
 export default function Projects() {
-  const [open, select] = useState(null);
-  const [index, setIndex] = useState(0);
+  const { open, index, setIndex, trigger, show, close } = useCaseStudy();
   const start = useRef(null);
   const project = deck[index];
+  if (!project) return <section id="work" className="work sky"><p className="section-wrap">Projects are temporarily unavailable. <a href="https://github.com/masood-mashu">Browse GitHub</a></p></section>;
   function shift(direction) {
     setIndex(current => (current + direction + deck.length) % deck.length);
   }
@@ -64,37 +67,51 @@ export default function Projects() {
         <div className="work-heading">
           <h2 id="work-title"><em>[</em> Work <em>]</em></h2>
         </div>
-        <p className="work-intro">Four projects, from meeting memory to payment recovery.</p>
+        <p className="work-intro">{deck.length} projects, from meeting memory to payment recovery.</p>
         <div className="deck" role="group" aria-roledescription="carousel" aria-label="Project system maps"
-          onKeyDown={e => { if (e.key === "ArrowRight") shift(1); if (e.key === "ArrowLeft") shift(-1); }}>
+          onKeyDown={e => {
+            if (!["ArrowRight", "ArrowLeft"].includes(e.key) || e.altKey || e.metaKey || e.ctrlKey) return;
+            e.preventDefault();
+            const direction = e.key === "ArrowRight" ? 1 : -1;
+            if (e.target.closest(".deck-tabs")) {
+              const buttons = e.currentTarget.querySelectorAll(".deck-tabs button");
+              const next = (index + direction + deck.length) % deck.length;
+              buttons[next].focus({ preventScroll: true });
+            } else if (e.target.closest(".stage, .project")) {
+              e.currentTarget.querySelector(".switcher button:last-of-type").focus({ preventScroll: true });
+            }
+            shift(direction);
+          }}>
           <div className="deck-info">
             <div className="switcher">
               <button aria-label="Previous project" onClick={() => shift(-1)}><ChevronLeft/></button>
-              <span aria-live="polite" aria-atomic="true"><b>{project.number}</b> / {String(deck.length).padStart(2,"0")}<span className="sr-only"> {project.name}</span></span>
+              <span aria-live="polite" aria-atomic="true"><b>{ordinal(index+1)}</b> / {ordinal(deck.length)}<span className="sr-only"> {project.name}</span></span>
               <button aria-label="Next project" onClick={() => shift(1)}><ChevronRight/></button>
             </div>
-            <article key={project.name} className="project">
-              <p className="eyebrow">{project.type}</p>
+            <article key={project.id} className="project">
+              <p className="eyebrow">{project.featured && "Featured · "}{project.type}</p>
               <h3>{project.name}</h3>
               {project.descriptor && <p className="descriptor">{project.descriptor}</p>}
               <p>{project.description}</p>
               <ul className="stack">{project.stack.map(item => <li key={item}>{item}</li>)}</ul>
-              <button className="text-action case-trigger" aria-haspopup="dialog" onClick={() => select(project)}>
-                {project === featuredProject ? "Explore a sample meeting" : "Explore the case study"} <ArrowUpRight size={16}/>
-              </button>
+              <a ref={trigger} className="text-action case-trigger" aria-haspopup="dialog" href={projectPath(project.id)} onClick={show}>
+                {project.academic ? "Explore the research questions" : "Explore the case study"} <ArrowUpRight size={16}/>
+              </a>
               <div className="actions">
                 {project.live && <a className="pill" href={project.live} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15}/></a>}
-                <a className="pill glass" href={project.source} target="_blank" rel="noreferrer">Source code <ArrowUpRight size={15}/></a>
+                {project.source && <a className="pill glass" href={project.source} target="_blank" rel="noreferrer">Source code <ArrowUpRight size={15}/></a>}
+                {project.academic && <a href="mailto:masoodmashu03@gmail.com?subject=VGAM-Net" className="pill">Ask about the project <ArrowUpRight size={15}/></a>}
               </div>
-              {project.event && <div className="event">A read-only sample is available in the live app.<br/><a href={project.eventUrl} target="_blank" rel="noreferrer">Built for {project.event} ↗</a></div>}
+              {project.event && <div className="event"><a href={project.eventUrl} target="_blank" rel="noreferrer">Built for {project.event} ↗</a></div>}
             </article>
           </div>
           <div className="stage">
             <div className="cards" onPointerDown={begin} onPointerMove={drag} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}>
               {deck.map((item, i) => {
                 const offset = (i - index + deck.length) % deck.length;
+                if (offset > 3) return null;
                 return (
-                  <div key={item.number} className="map-layer" data-offset={offset} inert={offset !== 0}>
+                  <div key={item.id} className="map-layer" data-offset={offset} inert={offset !== 0}>
                     <SystemMap project={item} preview={offset !== 0} />
                   </div>
                 );
@@ -103,12 +120,12 @@ export default function Projects() {
             <span className="hand">Drag to explore ↝</span>
           </div>
           <div className="deck-tabs">
-            {deck.map((p,i) => <button key={p.name} onClick={() => setIndex(i)} aria-pressed={i===index}>{p.name}</button>)}
+            {deck.map((p,i) => <button key={p.id} onClick={() => setIndex(i)} aria-pressed={i===index}>{p.name}</button>)}
             <a href="https://github.com/masood-mashu" target="_blank" rel="noreferrer" className="text-action">All repositories <ArrowUpRight size={15}/></a>
           </div>
         </div>
       </div>
-      {open && <CaseStudy project={open} close={() => select(null)} />}
+      {open && <CaseStudy key={open.id} project={open} close={close} trigger={trigger} />}
     </section>
   );
 }

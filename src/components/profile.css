@@ -1,0 +1,42 @@
+.controls,.drag { display:flex; gap:10px; align-items:center }
+.about-section,.toolkit-section { padding-block:var(--section-y) }
+.about-body { max-width:34em; color:var(--fg-muted); margin:clamp(32px,5vw,76px) 0 64px auto; font-size:clamp(18px,1rem + .45vw,22px); line-height:1.65 }
+.about-body>p+p { margin-top:20px }
+.about-lede,.about-facts,.about-github { color:var(--fg) }
+.about-facts,.about-fact { display:flex; align-items:flex-start; gap:12px; font:500 16px/1.5 var(--font-sans) }
+.about-facts { margin:32px 0; flex-wrap:wrap; gap:24px 48px }
+.about-fact small { display:block; color:var(--fg-muted); font:500 11px/1.5 var(--font-mono); letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px }
+.about-github,.toolkit-repos { font-size:16px; text-decoration:underline; text-underline-offset:6px }
+.principles-row { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; padding-block:30px; border-block:1px solid var(--border); font:500 12px var(--font-mono); color:var(--fg-muted) }
+.principles-row strong { display:block; color:var(--fg); margin-top:8px; font:700 var(--text-2xl)/1 var(--font-display); letter-spacing:-.035em }
+.profile-columns { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); align-items:center; gap:5vw }
+.profile-columns .about-body { margin-block:36px }
+.sculpture { max-width:100%; min-width:0; text-align:center }
+.sculpture canvas { display:block; margin:auto; aspect-ratio:1; width:min(100%,420px); height:auto; cursor:grab; touch-action:pan-y pinch-zoom }
+.sculpture canvas:active { cursor:grabbing }
+.controls { justify-content:center; font-size:14px }
+.controls button,.work dialog .round,.example .label button { display:grid; place-items:center; padding:0; width:42px }
+.controls button:disabled { opacity:.5; cursor:default }
+.controls .shape { min-width:64px }
+.history { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; margin:12px 0 64px }
+.history svg { color:var(--brand) }
+.history p,.history li { margin-top:10px }
+@media(max-width:850px) {
+  .profile-columns,.history { grid-template-columns:minmax(0,1fr) }
+  .profile-columns .about-body { margin-bottom:0 }
+  .sculpture { order:2; margin-bottom:38px }
+  .sculpture canvas { width:min(80vw,320px) }
+  .drag { width:100%; justify-content:center }
+  .history h3 { margin-top:12px }
+}
+
+.honours { display:grid; align-items:center; gap:32px; grid-template-columns:1fr 1fr; padding:38px 0; border-top:1px solid var(--border) }
+.honours h3 { font-size:var(--text-3xl) }
+.honours li { font:600 clamp(18px,1.5vw,22px)/1.25 var(--font-sans) }
+.honours li + li { margin-top:26px }
+.honours span { display:block; color:var(--brand); text-transform:uppercase; font:500 12px/1.5 var(--font-mono); letter-spacing:.1em; margin-bottom:5px }
+@media (max-width:850px) { .honours { grid-template-columns:1fr } }
+
+.history h3 { font-size:24px; letter-spacing:-.025em; line-height:1.1; margin:16px 0 8px }
+.controls { flex-wrap:wrap }
+.controls button { min-height:44px; width:44px; display:grid; place-items:center; border-radius:50%; background:var(--bg-raised); border:1px solid var(--border) }

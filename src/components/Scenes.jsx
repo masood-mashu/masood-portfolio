@@ -58,9 +58,9 @@ export function Paint() {
 }
 
 const steps = [
-  [ScanSearch, "Understand", "Question or signal", "Evidence before confidence"],
-  [Blocks, "Build", "Make the logic visible", "Rules where they matter"],
-  [ListChecks, "Verify", "Keep the human in the loop", "Useful over impressive"],
+  [ScanSearch, "Understand", "Find the transcript behind an OMIMIND answer.", "Evidence before confidence"],
+  [Blocks, "Build", "Let RazP block a duplicate reminder.", "Rules where they matter"],
+  [ListChecks, "Verify", "Recheck the repaired page in A11yFix.", "Useful over impressive"],
 ];
 
 export function Journey() {

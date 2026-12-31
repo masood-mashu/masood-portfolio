@@ -221,8 +221,39 @@ function Policy() {
     </>
   );
 }
-export default function ProjectArt({ number }) {
-  const Art = [Signal, Terrain, Access, Policy][Number(number) - 1];
+function Review() {
+  return <>
+    <rect width="640" height="360" fill="#0c3149" />
+    <g fill="none" stroke="#a3ece1">
+      {series(48, i => <ellipse key={i} cx="320" cy="180" rx="210" ry="57"
+        transform={`rotate(${i * 3.75} 320 180)`} opacity=".22" />)}
+      <path d="M92 180Q320 -54 548 180Q320 414 92 180Z" strokeWidth="4" />
+      <circle cx="320" cy="180" r="96" fill="#0c3149" strokeWidth="6"/>
+      {series(40, i => <path key={i} d="M320 92v38" transform={`rotate(${i*9} 320 180)`} stroke="#ffbf96" strokeWidth="4"/>)}
+      <circle cx="337" cy="164" r="15" fill="white"/>
+    </g>
+  </>;
+}
+
+function Incidents() {
+  return <>
+    <rect width="640" height="360" fill="#172251" />
+    <g stroke="#a7caff" fill="none">
+      {series(7, i => <path key={i} opacity=".22" d={"M0 " + (60+i*40) + "h640"}/>)}
+      <path strokeWidth="3" d="M0 227h130l22-25 15 34 36-95 21 76h57l32-144 23 171 24-56 23 30h257"/>
+      {series(5, i => <circle key={i} cx="313" cy="73" r={15+i*10} opacity={1-i*.18} stroke="#ff907b"/>)}
+      <circle cx="313" cy="73" r="9" fill="#ff907b"/>
+      <path d="M452 300V151h114" strokeDasharray="5 7"/>
+      <circle cx="452" cy="218" r="12" fill="#9aefce"/>
+    </g>
+  </>;
+}
+
+const artwork = { omimind: Signal, rainfall: Terrain, a11yfix: Access, razp: Policy,
+  "vgam-net": Review, "incident-commander": Incidents };
+export default function ProjectArt({ id }) {
+  const Art = artwork[id];
+  if (!Art) return null;
   return (
     <svg className="cover" viewBox="0 0 640 360" aria-hidden="true">
       <Art />

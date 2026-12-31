@@ -11,6 +11,7 @@ import { Identity, Journey, Paint } from "./components/Scenes";
 import { Plane } from "./components/Sky";
 import { useMotion } from "./useMotion";
 import "./App.css";
+import "./components/profile.css";
 import "./components/work.css";
 import "./components/sea.css";
 

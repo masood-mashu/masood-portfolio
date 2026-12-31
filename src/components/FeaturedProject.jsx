@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { AudioLines, LockKeyhole, Database } from "lucide-react";
-import { featuredProject } from "../data/projects";
 
-export default function FeaturedProject() {
-  const [activeStep, setActiveStep] = useState(2);
-  const active = featuredProject.architecture[activeStep];
+export default function FeaturedProject({ project }) {
+  const [activeStep, setActiveStep] = useState(Math.min(2, project.architecture.length - 1));
+  const active = project.architecture[activeStep];
   return (
     <div className="memory">
       <div className="memory-flow">
@@ -14,7 +13,7 @@ export default function FeaturedProject() {
       </div>
       <p className="eyebrow">Trace the flow</p>
       <div className="flow-buttons" role="group" aria-label="OMIMIND architecture stages">
-        {featuredProject.architecture.map((step, i) => (
+        {project.architecture.map((step, i) => (
           <button key={step.name} onClick={() => setActiveStep(i)} aria-pressed={activeStep === i} aria-controls="flow-description">
             {step.name}
           </button>
